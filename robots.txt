@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zaimzamzuri.github.io/sitemap.xml
+Sitemap: https://zaimzamzuri.github.io/project-own/sitemap.xml
+Sitemap: https://zaimzamzuri.github.io/own-devkit/sitemap.xml
+Sitemap: https://zaimzamzuri.github.io/riftline/sitemap.xml
+Sitemap: https://zaimzamzuri.github.io/oled-saver/sitemap.xml
+Sitemap: https://zaimzamzuri.github.io/dns-picker/sitemap.xml
