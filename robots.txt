@@ -1,10 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zaimzamzuri.github.io/sitemap.xml
-Sitemap: https://zaimzamzuri.github.io/project-own/sitemap.xml
-Sitemap: https://zaimzamzuri.github.io/own-devkit/sitemap.xml
-Sitemap: https://zaimzamzuri.github.io/launch-x/sitemap.xml
-Sitemap: https://zaimzamzuri.github.io/riftline/sitemap.xml
-Sitemap: https://zaimzamzuri.github.io/oled-saver/sitemap.xml
-Sitemap: https://zaimzamzuri.github.io/dns-picker/sitemap.xml
+Sitemap: https://zaimzamzuri.my/sitemap.xml
+Sitemap: https://zaimzamzuri.my/project-own/sitemap.xml
+Sitemap: https://zaimzamzuri.my/own-devkit/sitemap.xml
+Sitemap: https://zaimzamzuri.my/launch-x/sitemap.xml
+Sitemap: https://zaimzamzuri.my/riftline/sitemap.xml
+Sitemap: https://zaimzamzuri.my/oled-saver/sitemap.xml
+Sitemap: https://zaimzamzuri.my/dns-picker/sitemap.xml

@@ -3,20 +3,20 @@
   <img src=".github/readme/masthead-light.svg" width="830" alt="zaimzamzuri. Free and open source: Windows, Linux servers, PHP. No accounts, no ads, no tracking. Six tools, every feature free. Build it. Launch it. Own it.">
 </picture>
 
-The front page for six free, open-source tools, printed in a day and a night edition: **[zaimzamzuri.github.io](https://zaimzamzuri.github.io)**
+The front page for six free, open-source tools, printed in a day and a night edition: **[zaimzamzuri.my](https://zaimzamzuri.my)**
 
-<a href="https://zaimzamzuri.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/front-dark.webp"><img src=".github/readme/front-light.webp" width="830" alt="The front page of zaimzamzuri.github.io: the zaimzamzuri. nameplate, the headline Build it. Launch it. Own it., a deck about six free tools that ask no one to sign up, and the Inside column listing its eleven pages."></picture></a>
+<a href="https://zaimzamzuri.my"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/front-dark.webp"><img src=".github/readme/front-light.webp" width="830" alt="The front page of zaimzamzuri.my: the zaimzamzuri. nameplate, the headline Build it. Launch it. Own it., a deck about six free tools that ask no one to sign up, and the Inside column listing its eleven pages."></picture></a>
 
 ## Inside this edition
 
 | | Tool | What it does for you |
 |:--|:--|:--|
-| **I** | [Project OWN (Open Web Node)](https://zaimzamzuri.github.io/project-own/) | A free control panel that turns a Debian or Ubuntu server into your own host |
-| **II** | [OWN DevKit](https://zaimzamzuri.github.io/own-devkit/) | A portable local web development environment for Windows |
-| **III** | [LaunchX](https://zaimzamzuri.github.io/launch-x/) | A finished SaaS starter in plain PHP |
-| **IV** | [Riftline](https://zaimzamzuri.github.io/riftline/) | Lower your game ping, free |
-| **V** | [OLED Saver](https://zaimzamzuri.github.io/oled-saver/) | Burn-in protection for just your OLED |
-| **VI** | [DNS Picker](https://zaimzamzuri.github.io/dns-picker/) | The fastest DNS for your Windows PC, measured |
+| **I** | [Project OWN (Open Web Node)](https://zaimzamzuri.my/project-own/) | A free control panel that turns a Debian or Ubuntu server into your own host |
+| **II** | [OWN DevKit](https://zaimzamzuri.my/own-devkit/) | A portable local web development environment for Windows |
+| **III** | [LaunchX](https://zaimzamzuri.my/launch-x/) | A finished SaaS starter in plain PHP |
+| **IV** | [Riftline](https://zaimzamzuri.my/riftline/) | Lower your game ping, free |
+| **V** | [OLED Saver](https://zaimzamzuri.my/oled-saver/) | Burn-in protection for just your OLED |
+| **VI** | [DNS Picker](https://zaimzamzuri.my/dns-picker/) | The fastest DNS for your Windows PC, measured |
 
 ## How the page works
 
