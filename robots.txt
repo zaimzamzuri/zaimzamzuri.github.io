@@ -5,6 +5,7 @@ Sitemap: https://zaimzamzuri.my/sitemap.xml
 Sitemap: https://zaimzamzuri.my/project-own/sitemap.xml
 Sitemap: https://zaimzamzuri.my/own-devkit/sitemap.xml
 Sitemap: https://zaimzamzuri.my/launch-x/sitemap.xml
+Sitemap: https://zaimzamzuri.my/venturi/sitemap.xml
 Sitemap: https://zaimzamzuri.my/riftline/sitemap.xml
 Sitemap: https://zaimzamzuri.my/oled-saver/sitemap.xml
 Sitemap: https://zaimzamzuri.my/dns-picker/sitemap.xml

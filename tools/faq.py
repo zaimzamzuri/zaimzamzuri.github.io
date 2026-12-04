@@ -1,6 +1,6 @@
 """Rewrite the FAQPage JSON-LD in index.html from the page's own Letters.
 
-Run it after changing a question or an answer on page 11:
+Run it after changing a question or an answer on page 12:
 
     python tools/faq.py
 
