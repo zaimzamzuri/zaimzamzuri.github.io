@@ -12,7 +12,7 @@ The front page for seven free, open-source tools, printed in a day and a night e
 | | Tool | What it does for you |
 |:--|:--|:--|
 | **I** | [Project OWN (Open Web Node)](https://zaimzamzuri.my/project-own/) | A free control panel that turns a Debian or Ubuntu server into your own host |
-| **II** | [OWN DevKit](https://zaimzamzuri.my/own-devkit/) | A portable local web development environment for Windows |
+| **II** | [OWN DevKit](https://zaimzamzuri.my/own-devkit/) | A portable local web development environment for Windows and Mac |
 | **III** | [LaunchX](https://zaimzamzuri.my/launch-x/) | A finished SaaS starter in plain PHP |
 | **IV** | [Venturi](https://zaimzamzuri.my/venturi/) | Sales funnels and checkout you own, for sellers and marketers |
 | **V** | [Riftline](https://zaimzamzuri.my/riftline/) | Lower your game ping, free |
