@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/masthead-dark.svg">
-  <img src=".github/readme/masthead-light.svg" width="830" alt="zaimzamzuri. Free and open source: Windows, Linux servers, PHP. No accounts, no ads, no tracking. Seven tools, every feature free. Build it. Launch it. Own it.">
+  <img src=".github/readme/masthead-light.svg" width="830" alt="zaimzamzuri. Free and open source: Windows, Linux servers, PHP. No accounts, no ads, no tracking. Eight tools, every feature free. Build it. Launch it. Own it.">
 </picture>
 
-The front page for seven free, open-source tools, printed in a day and a night edition: **[zaimzamzuri.my](https://zaimzamzuri.my)**
+The front page for eight free, open-source tools, printed in a day and a night edition: **[zaimzamzuri.my](https://zaimzamzuri.my)**
 
-<a href="https://zaimzamzuri.my"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/front-dark.webp"><img src=".github/readme/front-light.webp" width="830" alt="The front page of zaimzamzuri.my: the zaimzamzuri. nameplate, the headline Build it. Launch it. Own it., a deck about seven free tools that ask no one to sign up, and the Inside column listing its twelve pages."></picture></a>
+<a href="https://zaimzamzuri.my"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/front-dark.webp"><img src=".github/readme/front-light.webp" width="830" alt="The front page of zaimzamzuri.my: the zaimzamzuri. nameplate, the headline Build it. Launch it. Own it., a deck about eight free tools that ask no one to sign up, and the Inside column listing its twelve pages."></picture></a>
 
 ## Inside this edition
 
@@ -15,9 +15,10 @@ The front page for seven free, open-source tools, printed in a day and a night e
 | **II** | [OWN DevKit](https://zaimzamzuri.my/own-devkit/) | A portable local web development environment for Windows and Mac |
 | **III** | [LaunchX](https://zaimzamzuri.my/launch-x/) | A finished SaaS starter in plain PHP |
 | **IV** | [Venturi](https://zaimzamzuri.my/venturi/) | Sales funnels and checkout you own, for sellers and marketers |
-| **V** | [Riftline](https://zaimzamzuri.my/riftline/) | Lower your game ping, free |
-| **VI** | [OLED Saver](https://zaimzamzuri.my/oled-saver/) | Burn-in protection for just your OLED |
-| **VII** | [DNS Picker](https://zaimzamzuri.my/dns-picker/) | The fastest DNS for your Windows PC, measured |
+| **V** | [Savonius](https://zaimzamzuri.my/savonius/) | Free AI from eleven services in one Windows app, without a bill |
+| **VI** | [Riftline](https://zaimzamzuri.my/riftline/) | Lower your game ping, free |
+| **VII** | [OLED Saver](https://zaimzamzuri.my/oled-saver/) | Burn-in protection for just your OLED |
+| **VIII** | [DNS Picker](https://zaimzamzuri.my/dns-picker/) | The fastest DNS for your Windows PC, measured |
 
 ## How the page works
 
