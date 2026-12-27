@@ -6,7 +6,7 @@ The front page of nine free, open-source tools. You give an idea a name, and it 
 
 ## How it works
 
-- `index.html` is the page, `style.css` its look in light and dark, `play.js` everything you can play with. No framework, no build step, no cookies, and nothing is loaded from anyone else.
+- `index.html` is the page, `style.css` its look in light and dark, `play.js` everything you can play with. Each tool has a chapter: a small demo, its measured figures, real screenshots and a way to its own page. No framework, no build step, no cookies, and nothing is loaded from anyone else.
 - What a visitor types stays in the page. The figures in the small demos are examples.
 - `features/` searches the features of all nine tools. It reads them live from each tool's own page, so it is never out of date. The lists of OLED Saver and DNS Picker are in `features/find.js`.
 - After changing a question, run `python tools/faq.py`. It rewrites the questions for search engines from the page.
