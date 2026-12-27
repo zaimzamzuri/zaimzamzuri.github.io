@@ -1,10 +1,10 @@
-"""Rewrite the FAQPage JSON-LD in index.html from the page's own Letters.
+"""Rewrite the FAQPage JSON-LD in index.html from the page's own questions.
 
-Run it after changing a question or an answer on page 12:
+Run it after changing a question or an answer on the front page:
 
     python tools/faq.py
 
-It reads every <details class="letter"> (the <b> in its summary is the question,
+It reads every <details class="q"> (its summary is the question,
 the paragraphs in its <div> are the answer) and replaces the contents of
 <script type="application/ld+json" id="faq-ld">, so search engines see exactly
 what the page says. It changes nothing else.
@@ -26,9 +26,9 @@ def plain(fragment):
 
 def main():
     page = open(PAGE, encoding='utf-8').read()
-    letters = re.findall(r'<details class="letter"><summary><b>(.*?)</b>.*?</summary><div>(.*?)</div></details>', page, flags=re.S)
+    letters = re.findall(r'<details class="q"><summary>(.*?)</summary><div>(.*?)</div></details>', page, flags=re.S)
     if not letters:
-        sys.exit('No <details class="letter"> found: nothing written.')
+        sys.exit('No <details class="q"> found: nothing written.')
     data = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
