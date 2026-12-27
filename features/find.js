@@ -57,9 +57,9 @@
     ['A single file of about 140 KB', 'No installer, and nothing running in the background.']
   ];
   var IX = [
-    { k: 'own', name: 'Project OWN', path: '/project-own/', unit: 'parts', mod: 'details.ix-mod', gsel: '.ix-t' },
-    { k: 'devkit', name: 'OWN DevKit', path: '/own-devkit/', unit: 'folders', mod: 'details.dk-dir', gsel: '.dk-dn > b' },
     { k: 'launchx', name: 'LaunchX', path: '/launch-x/', unit: 'modules', mod: 'details.fx-mod', gsel: '.fx-title', sub: 'details.fx-sub' },
+    { k: 'devkit', name: 'OWN DevKit', path: '/own-devkit/', unit: 'folders', mod: 'details.dk-dir', gsel: '.dk-dn > b' },
+    { k: 'own', name: 'Project OWN', path: '/project-own/', unit: 'parts', mod: 'details.ix-mod', gsel: '.ix-t' },
     { k: 'skyrig', name: 'Skyrig', path: '/skyrig/', unit: 'groups', mod: 'details.sk-grp', gsel: '.sk-gt' },
     { k: 'venturi', name: 'Venturi', path: '/venturi/', unit: 'groups', mod: 'details.vx-grp', gsel: '.vx-gt' },
     { k: 'savonius', name: 'Savonius', path: '/savonius/', unit: 'groups', mod: 'details.sv-grp', gsel: '.sv-gt' },

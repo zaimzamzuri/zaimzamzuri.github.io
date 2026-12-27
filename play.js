@@ -9,7 +9,7 @@
   if (/^#(index|features)$/.test(location.hash)) location.replace('features/');
 
   /* ------------------------------------------------ the visitor's own site */
-  const S = { name: 'My Shop', color: '#c2412d', kind: 'laravel', ran: false, parts: { plans: true, store: true }, panel: 'none', apps: [], fresh: '', level: 3, pc: true, step: 'page', bump: false };
+  const S = { name: 'My Shop', color: '#c2412d', kind: 'launchx', ran: false, parts: { plans: true, store: true }, panel: 'none', apps: [], fresh: '', level: 3, pc: true, step: 'page', bump: false };
   const slug = () => S.name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-shop';
   const bar = (addr) => `<div class="w-bar"><i></i><i></i><i></i><span class="w-addr">${addr}</span></div>`;
   const nav = (signIn) => `<div class="w-nav"><span class="w-logo" aria-hidden="true">${esc([...S.name][0].toUpperCase())}</span><span>${esc(S.name)}</span>${signIn ? '<span class="w-in">Sign in</span>' : ''}</div>`;
@@ -20,36 +20,55 @@
   const mark = (k) => { if (tried.has(k)) return; tried.add(k); $(`.dock a[href="#${k}"]`).classList.add('done'); $('#score').textContent = tried.size === 9 ? 'You tried all nine. Now pick one, copy the line, paste it.' : `You tried ${tried.size} of 9. Pick one, copy the line, paste it.`; };
 
   const KINDS = {
+    launchx: ['LaunchX', ['It is a PHP app', 'PHP is ready', 'HTTPS is on']],
     laravel: ['Laravel', ['It is a Laravel app', 'PHP is ready', 'The database is ready', 'HTTPS is on']], wordpress: ['WordPress', ['It is WordPress', 'PHP is ready', 'The database is ready', 'HTTPS is on']],
     next: ['Next.js', ['It is a Next.js app', 'Node.js is ready', 'Its packages are installed', 'HTTPS is on']], django: ['Django', ['It is a Django app', 'Python is ready', 'The database is ready', 'HTTPS is on']],
   };
   const PARTS = { plans: ['Pro plan', '$9 a month'], store: ['Store', '3 new things'], affiliates: ['Share and earn', '20% for you'], push: ['Notifications', '2 unread'], tickets: ['Support', 'No open tickets'], twostep: ['Two-step sign-in', 'On'] };
-  const APPS = [['Photos', 'Immich', 'photos'], ['Films', 'Jellyfin', 'films'], ['Passwords', 'Vaultwarden', 'vault'], ['Uptime', 'Uptime Kuma', 'status']];
+  const APPS = [['Photos', 'Immich', 'photos', '#4a3f78'], ['Films', 'Jellyfin', 'films', '#7a4fb0'], ['Passwords', 'Vaultwarden', 'vault', '#175ddc'], ['Uptime', 'Uptime Kuma', 'status', '#2f8f57']];
   const LV = [null,
-    { t: 'A static site', g: 'Easy', a: 'Finished pages: a landing page, a portfolio, or a built React or Vue app.', n: [['Cloudflare', 'Website']], m: 'One account, and no payment method.' },
-    { t: 'An app', g: 'Easy', a: 'A program that answers visitors: Laravel, Next.js, Django, Rails and more.', n: [['Google Cloud Run', 'App']], m: 'Google wants a billing account, even for its free amount.' },
-    { t: 'An app with a database', g: 'Medium', a: 'Shops, SaaS and everything that remembers its users.', n: [['Google Cloud Run', 'App'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files']], m: 'The database stops at its free limit and needs no card. Google and the place for files want a payment method.' },
-    { t: 'With offsite backup', g: 'Advanced', a: 'For data that must not get lost, whatever happens to one company.', n: [['Google Cloud Run', 'App'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files'], ['Backblaze B2', 'Encrypted copies']], m: 'You keep a recovery key. Without it nobody can open the copies.' },
-    { t: 'A complete system', g: 'Expert', a: 'The app runs twice, in two regions, behind one address.', n: [['Cloudflare', 'Balancer'], ['Google Cloud Run', 'App'], ['Google Cloud Run', 'Second copy'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files'], ['Backblaze B2', 'Encrypted copies']], m: 'The free balancer passes 100,000 requests a day.' }];
+    { t: 'A static site', g: 'Easy', n: [['Cloudflare', 'Website']], m: 'One account, and no payment method.' },
+    { t: 'An app', g: 'Easy', n: [['Google Cloud Run', 'App']], m: 'Google wants a billing account, even for its free amount.' },
+    { t: 'An app with a database', g: 'Medium', n: [['Google Cloud Run', 'App'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files']], m: 'The database stops at its free limit and needs no card. Google and the place for files want a payment method.' },
+    { t: 'With offsite backup', g: 'Advanced', n: [['Google Cloud Run', 'App'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files'], ['Backblaze B2', 'Encrypted copies']], m: 'You keep a recovery key. Without it nobody can open the copies.' },
+    { t: 'A complete system', g: 'Expert', n: [['Cloudflare', 'Balancer'], ['Google Cloud Run', 'App'], ['Google Cloud Run', 'Second copy'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files'], ['Backblaze B2', 'Encrypted copies']], m: 'The free balancer passes 100,000 requests a day.' }];
   let orders = 0, sales = 0; const feed = [];
 
+  const parts = () => { const n = Object.values(S.parts).filter(Boolean).length; return n === 1 ? 'one part' : `${n || 'no'} parts`; };
+
+  // A small building, floor by floor: [name, colour]. The top floor is the visitor's own.
+  const built = {};
+  const tower = (id, floors, sign) => {
+    const u = 17, W = 8.2, D = 4.6, H = 1.62, ox = 92, base = 402 - (W + D) * u * .5, P = (x, y, z) => `${(ox + (x - y) * .866 * u).toFixed(1)},${(base + ((x + y) * .5 - z) * u).toFixed(1)}`;
+    const poly = (pts, c, o) => `<path d="M${pts.map((q) => P(...q)).join(' ')}z" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`, old = built[id] || [];
+    const box = (z, h, c, x = 0, y = 0, w = W, d = D) => { const L = [[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], R = [[x + w, y + d, z], [x + w, y, z], [x + w, y, z + h], [x + w, y + d, z + h]]; return poly(L, c) + poly(R, c) + poly(R, '#0b1020', .3) + poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c) + poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], '#fff', .16); };
+    let z = 0, out = poly([[-.8, .6, 0], [W + .6, .6, 0], [W + .6, D + 1.2, 0], [-.8, D + 1.2, 0]], '#0b1020', .14) + box(0, .45, '#8c96a5', -.4, -.4, W + .8, D + .8); z = .45;
+    floors.forEach(([n, c], i) => { const [a, b] = P(.5, D, z + .5).split(','); out += `<g class="${old.length && !old.includes(n) ? 'drop' : ''}">${box(z, H, c)}${[0, 1, 2].map((k) => poly([[W, D - .5 - k * 1.35, z + .4], [W, D - 1.4 - k * 1.35, z + .4], [W, D - 1.4 - k * 1.35, z + 1.2], [W, D - .5 - k * 1.35, z + 1.2]], '#ffe9a8', .85)).join('')}<text transform="matrix(.866 .5 0 1 ${a} ${b})" font-size="${n.length > 13 ? 14.6 : 15.5}" fill="#fff" font-weight="650">${esc(n)}</text></g>`; z += H + .06; });
+    if (sign) out += `<g class="sign">${box(z, 2.1, '#12161d', 1.2, D - .9, 2.4, .3)}<image href="https://zaimzamzuri.my/project-own/own-mark.svg" width="34" height="34" transform="matrix(.866 .5 0 1 ${P(1.4, D - .6, z + 2.05).replace(',', ' ')})"/></g>`;
+    built[id] = floors.map((f) => f[0]); const top = Math.max(0, Math.floor(base - (z + (sign ? 2.4 : 0)) * u - 12)); $(id).innerHTML = `<svg viewBox="0 ${top} 244 ${412 - top}" width="244" height="${412 - top}">${out}</svg>`;
+  };
+  const short = () => (S.name.length > 14 ? S.name.slice(0, 13) + '…' : S.name);
+
   const draw = {
+    world() { $('#stage').style.setProperty('--b', S.color); },
     hero() { win($('#w0'), 'Not online yet', nav() + hero('Your idea, a minute from now.')); },
     kit() {
       $('#folder-name').textContent = slug(); $$('#kinds .tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === S.kind)));
-      if (S.ran === true) win($('#w1'), `https://<b>${slug()}</b>.localhost`, nav() + hero(`${KINDS[S.kind][0]}, running on your own PC.`));
+      if (S.ran === true) win($('#w1'), `https://<b>${slug()}</b>.localhost`, nav(S.kind === 'launchx') + hero(S.kind === 'launchx' ? `Your app from step 1, with ${parts()} switched on. It runs on your own PC.` : `${KINDS[S.kind][0]}, running on your own PC.`));
       else if (!S.ran) win($('#w1'), 'OWN DevKit', '<div class="drop">Drop the folder here</div>');
       $('#zone').classList.toggle('empty', !S.ran); $('#folder').classList.toggle('used', S.ran === true);
     },
     parts() {
-      win($('#w2'), `https://<b>${slug()}</b>.localhost`, nav(true) + hero() + `<div class="w-cards">${Object.keys(PARTS).filter((k) => S.parts[k]).map((k) => `<div class="w-card"><b>${PARTS[k][0]}</b><span>${PARTS[k][1]}</span></div>`).join('')}</div>`);
+      const C = { plans: '#2f6ea5', store: '#0f7a55', affiliates: '#a8500a', push: '#7a4fb0', tickets: '#0b7285', twostep: '#59657a' };
+      tower('#stack', [['Sign-in', '#39424f'], ['Admin', '#2b3442'], ...Object.keys(PARTS).filter((k) => S.parts[k]).map((k) => [k === 'twostep' ? 'Two-step' : k === 'affiliates' ? 'Affiliates' : PARTS[k][0], C[k]]), [short(), S.color]]);
+      win($('#w2'), 'Not online yet', nav(true) + hero() + `<div class="w-cards">${Object.keys(PARTS).filter((k) => S.parts[k]).map((k) => `<div class="w-card"><b>${PARTS[k][0]}</b><span>${PARTS[k][1]}</span></div>`).join('')}</div>`);
       $$('#sws .tog').forEach((b) => b.setAttribute('aria-checked', String(!!S.parts[b.dataset.p])));
-      const n = Object.values(S.parts).filter(Boolean).length;
-      $('#h2').innerHTML = n === 6 ? '<b>Everything is on. Still no framework, and nothing to install.</b>' : 'Switch on everything. The three numbers stay at zero.';
     },
     own() {
-      const el = $('#srv'), d = slug() + '.com'; if (S.panel === 'busy') return;
-      if (S.panel === 'none') { el.innerHTML = '<div class="term"><code>$ curl -fsSL https://zaimzamzuri.my/project-own/install | sudo bash</code><p>A fresh Debian or Ubuntu server. Nothing is on it yet.</p><button class="do" type="button" id="own-run">Run this line</button></div>'; $('#h3').textContent = 'One line is the whole installation.'; return; }
+      const el = $('#srv'), d = slug() + '.com', up = S.panel === 'on' || S.panel === 'gone';
+      if (S.panel !== 'busy') tower('#house', up ? [['Email', '#7a5a2b'], ['Backups', '#2f6b57'], ...S.apps.map((a) => [a[0], a[3]]), [short(), S.color]] : [], S.panel === 'on');
+      if (S.panel === 'busy') return;
+      if (S.panel === 'none') { el.innerHTML = '<div class="term"><code>$ curl -fsSL https://zaimzamzuri.my/project-own/install | sudo bash</code><p>A fresh Debian or Ubuntu server. Nothing is on it yet.</p><button class="do" type="button" id="own-run">Run this line</button></div>'; $('#h3').textContent = 'Run it, and watch the server fill up.'; return; }
       const gone = S.panel === 'gone', rows = [[d, 'Website, with HTTPS', gone ? 'Still online' : 'Online'], ['hello@' + d, 'Email at your own domain', 'Ready'], ['Backups', 'Encrypted, each site with its own key', 'On'], ...S.apps.map((a) => [`${a[2]}.${d}`, `${a[0]}, with ${a[1]}`, 'Running'])];
       const left = APPS.filter((a) => !S.apps.includes(a));
       el.innerHTML = `<div class="panel"><div class="p-head${gone ? ' gone' : ''}"><span>Project OWN</span><button class="plain" type="button" id="own-rm">${gone ? 'Put the panel back' : 'Remove the panel'}</button></div><ul class="rows">${rows.map((r) => `<li${r[0].startsWith(S.fresh + '.') ? ' class="new"' : ''}><b>${esc(r[0])}</b><small>${r[1]}</small><em>${r[2]}</em></li>`).join('')}</ul>${gone || !left.length ? '' : `<div class="add"><span>One click:</span>${left.map((a) => `<button class="plain" type="button" data-app="${a[2]}">${a[0]}</button>`).join('')}</div>`}</div>`;
@@ -57,10 +76,10 @@
     },
     sky() {
       const L = LV[S.level]; $('#lv').value = S.level; $$('#ticks span').forEach((t, i) => t.classList.toggle('on', i + 1 === S.level));
-      $('#lv-t').textContent = `${S.level}. ${L.t}`; $('#lv-g').textContent = L.g; $('#lv-a').textContent = L.a; $('#lv-m').textContent = L.m;
-      $('#beam').innerHTML = L.n.map(([a, b]) => `<span>${a}<small>${b}</small></span>`).join(''); $('#load').textContent = slug(); $('#load').style.setProperty('--b', S.color);
+      $('#lv-t').textContent = `${S.level}. ${L.t}`; $('#lv-g').textContent = L.g; $('#rig').dataset.l = S.level;
+      $('#beam').innerHTML = L.n.map(([a, b]) => `<span>${a}<small>${b}</small></span>`).join(''); $('#rig').style.setProperty('--b', S.color);
       $('#pc').classList.toggle('off', !S.pc); $('#pc').setAttribute('aria-pressed', String(!S.pc)); $('#pc-t').textContent = S.pc ? 'Turn your PC off' : 'Turn it on again';
-      $('#h4').innerHTML = S.pc ? 'Slide from 1 to 5. Then turn your PC off.' : `<b>Your PC is off. ${esc(S.name)} is still online.</b>`;
+      $('#h4').innerHTML = S.pc ? esc(L.m) : `<b>Your PC is off. ${esc(S.name)} is still online.</b>`;
     },
     shop() {
       $$('#trail li').forEach((li, i) => li.classList.toggle('on', i === ['page', 'offer', 'thanks'].indexOf(S.step)));
@@ -90,7 +109,19 @@
     }
     all();
   })();
-  $('#make').addEventListener('submit', (e) => { e.preventDefault(); $('#own-devkit').scrollIntoView(); });
+  $('#make').addEventListener('submit', (e) => { e.preventDefault(); $('#launch-x').scrollIntoView(); });
+
+  /* ------------------------------------------------ the world: press a tool, and see how it fits. Until then it shows the way from 1 to 4 by itself. */
+  const stage = $('#stage'), nodes = $$('.node'), wait4 = 4600; let tour = 0, step = 0;
+  const show = (k) => {
+    const n = $(`.node[data-t="${k}"]`), own = n.dataset.with.split(' '), roads = n.dataset.r.split(' '), isles = n.dataset.i.split(' ');
+    nodes.forEach((e) => { e.setAttribute('aria-pressed', String(e === n)); e.classList.toggle('linked', own.includes(e.dataset.t)); });
+    $$('.road', stage).forEach((r) => r.classList.toggle('on', roads.some((x) => r.classList.contains('r-' + x)))); $$('.isl', stage).forEach((g) => g.classList.toggle('on', isles.some((x) => g.classList.contains('i-' + x))));
+    $$('#fit p').forEach((p) => { p.hidden = p.dataset.t !== k; });
+  };
+  nodes.forEach((n) => n.addEventListener('click', () => { clearInterval(tour); stage.classList.add('held'); show(n.dataset.t); }));
+  const WAY = ['launch-x', 'own-devkit', 'project-own', 'venturi']; show(WAY[0]);
+  if (!calm.matches) tour = setInterval(() => { const r = stage.getBoundingClientRect(); if (document.hidden || r.bottom < 0 || r.top > innerHeight) return; step = (step + 1) % WAY.length; show(WAY[step]); }, wait4);
 
   /* ------------------------------------------------ OWN DevKit: drop the folder */
   const folder = $('#folder'), zone = $('#zone'); let drag = null, turn = 0;
@@ -99,9 +130,9 @@
     S.ran = 'busy'; zone.classList.remove('empty', 'over'); folder.classList.add('used');
     win($('#w1'), 'OWN DevKit', '<ul class="steps"></ul>');
     for (const t of KINDS[S.kind][1]) { await wait(400); if (my !== turn) return; $('#w1 .steps').insertAdjacentHTML('beforeend', `<li>${t}</li>`); }
-    await wait(650); if (my !== turn) return; S.ran = true; draw.kit(); mark('own-devkit'); $('#h1').innerHTML = '<b>It runs.</b> You set up nothing. Try another kind of project.';
+    await wait(650); if (my !== turn) return; S.ran = true; draw.kit(); mark('own-devkit'); $('#h1').innerHTML = S.kind === 'launchx' ? '<b>It runs.</b> Three commands of LaunchX make its tables. Now put it online, or try another kind of project.' : '<b>It runs.</b> You set up nothing. Try another kind of project.';
   }
-  $$('#kinds .tab').forEach((b) => b.addEventListener('click', () => { turn++; S.kind = b.dataset.k; S.ran = false; draw.kit(); $('#h1').textContent = `A ${KINDS[S.kind][0]} project. Drag the folder into the window, or press it.`; }));
+  $$('#kinds .tab').forEach((b) => b.addEventListener('click', () => { turn++; S.kind = b.dataset.k; S.ran = false; draw.kit(); $('#h1').textContent = `${S.kind === 'launchx' ? 'This is your app from step 1.' : `A ${KINDS[S.kind][0]} project.`} Drag the folder into the window, or press it.`; }));
   const inside = (e) => { const r = zone.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; };
   folder.addEventListener('pointerdown', (e) => { if (S.ran || e.button) return; drag = { x: e.clientX, y: e.clientY, far: false }; folder.setPointerCapture(e.pointerId); });
   folder.addEventListener('pointermove', (e) => {
@@ -114,8 +145,7 @@
 
   /* ------------------------------------------------ LaunchX: every part has a switch, and the zeros stay */
   $$('#sws .tog').forEach((b) => b.addEventListener('click', () => {
-    S.parts[b.dataset.p] = !S.parts[b.dataset.p]; draw.parts(); mark('launch-x');
-    $$('#zero div').forEach((d) => { d.classList.remove('still'); void d.offsetWidth; d.classList.add('still'); });
+    S.parts[b.dataset.p] = !S.parts[b.dataset.p]; draw.parts(); if (S.ran === true) draw.kit(); mark('launch-x');
   }));
 
   /* ------------------------------------------------ Project OWN: one line, a panel, and a way out */
@@ -185,13 +215,34 @@
     e.target.disabled = false; e.target.textContent = 'Test again'; mark('dns-picker');
   });
 
-  /* ------------------------------------------------ figures that count up, real pictures, and a bigger look */
-  const count = (el) => {
-    const to = +el.dataset.to, dec = (el.dataset.to.split('.')[1] || '').length, t0 = performance.now();
-    const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = (to * (1 - (1 - k) ** 3)).toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  /* ------------------------------------------------ pictures made of dots: every dot is one of the thing it counts */
+  const off = new Set(), FUEL = [['Google AI Studio', 1080, '#3b82f6'], ['Groq', 300, '#f0603a'], ['OpenRouter', 50, '#8b5cf6'], ['Kenari', 50, '#f2b632'], ['NovAI', 10, '#14a37f']];
+  const paint = (cv, t) => {
+    const w = cv.clientWidth, h = +cv.dataset.h || (cv.dataset.h = cv.height), r = Math.min(2, devicePixelRatio || 1), g = cv.getContext('2d'), css = getComputedStyle(root), ink = css.getPropertyValue('--ink'), dim = root.dataset.theme === 'dark' ? '#363c46' : '#dfe3e8'; if (!w) return;
+    cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px'; g.scale(r, r);
+    const grid = (n, x, y, W, H, col, round = true) => { const s = Math.sqrt(W * H / n); let c = Math.max(1, Math.floor(W / s)); while (Math.ceil(n / c) * (W / c) > H) c++; const q = W / c; for (let i = 0; i < n; i++) { const f = col(i); g.fillStyle = f; g.beginPath(); const X = x + (i % c) * q, Y = y + Math.floor(i / c) * q; if (round) g.arc(X + q / 2, Y + q / 2, q * .36, 0, 7); else g.roundRect(X + q * .1, Y + q * .1, q * .8, q * .8, q * .18); g.fill(); } };
+    const k = cv.dataset.dots;
+    if (k === 'tests') grid(959, 0, 0, w, h, (i) => (i / 959 < t ? '#22a559' : dim));
+    if (k === 'mem') grid(819, 0, 0, w, h, (i) => (i === 400 && t > .5 ? '#e0452f' : dim), false);
+    if (k === 'apps') grid(140, 0, 0, w, h, (i) => (i / 140 < t ? (i < 14 ? '#e0452f' : '#3b82f6') : dim), false);
+    if (k === 'fuel') { const own = FUEL.flatMap(([n, c, f]) => Array(c).fill(off.has(n) ? dim : f)); grid(1490, 0, 0, w, h, (i) => (i / 1490 < t ? own[i] : dim)); }
+    if (k === 'buyers') { const a = w * .7, H = h - 34; grid(6170, 0, 0, a, H, (i) => (i / 6170 < t ? '#e0452f' : dim)); const q = Math.sqrt(a * H / 6170); for (let i = 0; i < 44; i++) { g.fillStyle = i / 44 < t ? '#7f54b3' : dim; g.beginPath(); g.arc(a + 28 + (i % 8) * q + q / 2, H - Math.floor(i / 8) * q - q / 2, q * .36, 0, 7); g.fill(); } g.fillStyle = ink; g.font = '600 16px Figtree'; g.fillText('Venturi', 0, h - 6); g.fillText('WooCommerce', a + 14, h - 6, w * .3 - 14); }
   };
-  if (!calm.matches && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); $$('[data-to]', e.target).forEach(count); } }), { threshold: .5 }); $$('.facts').forEach((f) => io.observe(f)); }
+  const cvs = $$('canvas.dots'), full = new Set(), run1 = (cv) => { if (calm.matches) { full.add(cv); paint(cv, 1); return; } const t0 = performance.now(), go = (t) => { const k = Math.min(1, (t - t0) / 1700); paint(cv, k); if (k < 1) requestAnimationFrame(go); else full.add(cv); }; requestAnimationFrame(go); };
+  const again = () => cvs.forEach((cv) => paint(cv, full.has(cv) ? 1 : 0));
+  document.fonts.ready.then(() => { again(); if ('IntersectionObserver' in window && !calm.matches) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { o.unobserve(e.target); run1(e.target); } }), { threshold: .4 }); cvs.forEach((c) => o.observe(c)); } else cvs.forEach(run1); }); addEventListener('resize', again);
+  $$('#keys button').forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); if (on) off.delete(b.dataset.n); else off.add(b.dataset.n); const left = FUEL.reduce((n, [k, c]) => n + (off.has(k) ? 0 : c), 0); $('#fuel-n').textContent = left.toLocaleString('en'); paint($('[data-dots=fuel]'), 1); }));
+
+  /* ------------------------------------------------ more to press */
+  $$('.sh').forEach((sh) => $$('button', sh).forEach((b) => b.addEventListener('click', () => $$('button', sh).forEach((o) => o.setAttribute('aria-pressed', String(o === b))))));
+  $('#stop').addEventListener('click', (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); $('#skyrig').classList.toggle('halt', on); });
+  $('#coin').addEventListener('click', (e) => { const c = e.currentTarget; c.classList.remove('thrown'); void c.offsetWidth; c.classList.add('thrown'); });
+  let racing = 0; $('#race-go').addEventListener('click', (e) => {
+    const box = $('#race2'), b = e.currentTarget, ps = $$('.rp', box), end = [1160, 10430], t0 = performance.now(); cancelAnimationFrame(racing); box.classList.remove('off'); ps.forEach((p) => p.classList.remove('in')); b.textContent = 'Start again';
+    const go = (t) => { const ms = t - t0; ps.forEach((p, i) => { const d = Math.min(ms, end[i]); $('output', p).textContent = (d / 1000).toFixed(2) + ' s'; p.style.setProperty('--p', d / end[i]); p.classList.toggle('in', ms >= end[i]); }); if (ms < end[1]) racing = requestAnimationFrame(go); }; racing = requestAnimationFrame(go);
+  });
+
+  /* ------------------------------------------------ real pictures, and a bigger look */
   const shot = (box, tab) => { $$('.tab', box).forEach((t) => t.setAttribute('aria-pressed', String(t === tab))); const img = $('.frame img', box), src = (root.dataset.theme === 'dark' && tab.dataset.d) || tab.dataset.l; if (img.getAttribute('src') !== src) img.src = src; img.alt = tab.dataset.c; $('.cap', box).textContent = tab.dataset.c; };
   const zoom = $('#zoom');
   $$('.shots').forEach((box) => {
@@ -199,7 +250,7 @@
     $('.frame', box).addEventListener('click', () => { const i = $('.frame img', box), z = $('img', zoom); z.src = i.src; z.alt = i.alt; zoom.showModal(); });
   });
   zoom.addEventListener('click', () => zoom.close());
-  const themed = () => $$('.shots').forEach((box) => shot(box, $('.tab[aria-pressed=true]', box)));
+  const themed = () => { $$('.shots').forEach((box) => shot(box, $('.tab[aria-pressed=true]', box))); again(); };
   new MutationObserver(themed).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); if (root.dataset.theme === 'dark') themed();
 
   /* ------------------------------------------------ install: one tool at a time, and copy */
@@ -221,5 +272,5 @@
   };
   let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; look(); }); } }, { passive: true }); addEventListener('resize', look);
 
-  all(); lane(); lay(); pick('devkit'); look();
+  all(); lane(); lay(); pick('launchx'); look();
 })();
