@@ -56,7 +56,7 @@
       $('#folder-name').textContent = slug(); $$('#kinds .tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === S.kind)));
       if (S.ran === true) win($('#w1'), `https://<b>${slug()}</b>.localhost`, nav(S.kind === 'launchx') + hero(S.kind === 'launchx' ? `Your app from step 1, with ${parts()} switched on. It runs on your own PC.` : `${KINDS[S.kind][0]}, running on your own PC.`));
       else if (!S.ran) win($('#w1'), 'OWN DevKit', '<div class="drop">Drop the folder here</div>');
-      $('#zone').classList.toggle('empty', !S.ran); $('#folder').classList.toggle('used', S.ran === true);
+      $('#zone').classList.toggle('empty', !S.ran); $('#folder').classList.toggle('used', S.ran === true); if (S.ran) $('#folder').removeAttribute('data-tip'); else $('#folder').dataset.tip = 'Drag me';
     },
     parts() {
       const C = { plans: '#2f6ea5', store: '#0f7a55', affiliates: '#a8500a', push: '#7a4fb0', tickets: '#0b7285', twostep: '#59657a' };
@@ -75,7 +75,7 @@
       S.fresh = ''; $('#h3').innerHTML = gone ? `<b>The panel is gone. ${esc(S.name)} is still online.</b> Underneath is plain Debian or Ubuntu.` : S.apps.length ? 'Each app gets its own address with HTTPS. Now remove the panel.' : 'Add an app with one click. Or remove the panel, and see what happens.';
     },
     sky() {
-      const L = LV[S.level]; $('#lv').value = S.level; $$('#ticks span').forEach((t, i) => t.classList.toggle('on', i + 1 === S.level));
+      const L = LV[S.level]; $('#lv').value = S.level; $('#lv').setAttribute('aria-valuetext', `${S.level}. ${L.t}`); $('#lvb').style.setProperty('--i', S.level); $('#lv-k').textContent = S.level; $$('.nums span').forEach((n, i) => n.classList.toggle('past', i < S.level)); $$('#ticks span').forEach((t, i) => t.classList.toggle('on', i + 1 === S.level));
       $('#lv-t').textContent = `${S.level}. ${L.t}`; $('#lv-g').textContent = L.g; $('#rig').dataset.l = S.level;
       $('#beam').innerHTML = L.n.map(([a, b]) => `<span>${a}<small>${b}</small></span>`).join(''); $('#rig').style.setProperty('--b', S.color);
       $('#pc').classList.toggle('off', !S.pc); $('#pc').setAttribute('aria-pressed', String(!S.pc)); $('#pc-t').textContent = S.pc ? 'Turn your PC off' : 'Turn it on again';
@@ -127,7 +127,7 @@
   const folder = $('#folder'), zone = $('#zone'); let drag = null, turn = 0;
   async function run() {
     if (S.ran) return; const my = ++turn;
-    S.ran = 'busy'; zone.classList.remove('empty', 'over'); folder.classList.add('used');
+    S.ran = 'busy'; zone.classList.remove('empty', 'over'); folder.classList.add('used'); folder.removeAttribute('data-tip');
     win($('#w1'), 'OWN DevKit', '<ul class="steps"></ul>');
     for (const t of KINDS[S.kind][1]) { await wait(400); if (my !== turn) return; $('#w1 .steps').insertAdjacentHTML('beforeend', `<li>${t}</li>`); }
     await wait(650); if (my !== turn) return; S.ran = true; draw.kit(); mark('own-devkit'); $('#h1').innerHTML = S.kind === 'launchx' ? '<b>It runs.</b> Three commands of LaunchX make its tables. Now put it online, or try another kind of project.' : '<b>It runs.</b> You set up nothing. Try another kind of project.';
@@ -142,6 +142,9 @@
   const letGo = (e) => { if (!drag) return; const far = drag.far, hit = e.type === 'pointerup' && inside(e); drag = null; folder.style.transform = ''; zone.classList.remove('over'); folder.dataset.far = far ? '1' : ''; if (far && hit) run(); };
   folder.addEventListener('pointerup', letGo); folder.addEventListener('pointercancel', letGo);
   folder.addEventListener('click', () => { if (folder.dataset.far) { folder.dataset.far = ''; return; } run(); });
+
+  /* ------------------------------------------------ an invitation to press something ends with the first press */
+  document.addEventListener('click', (e) => { const t = e.target.closest('[data-tip]'); if (t && t.id !== 'folder' && e.target.closest('button')) t.removeAttribute('data-tip'); e.target.closest('.do,.chips,#used,.sws')?.classList.add('used'); }, true);
 
   /* ------------------------------------------------ LaunchX: every part has a switch, and the zeros stay */
   $$('#sws .tog').forEach((b) => b.addEventListener('click', () => {
@@ -161,7 +164,7 @@
   });
 
   /* ------------------------------------------------ Skyrig: five levels, and a PC that may be off */
-  const level = (n) => { S.level = Math.min(5, Math.max(1, +n)); draw.sky(); mark('skyrig'); };
+  const level = (n) => { S.level = Math.min(5, Math.max(1, +n)); $('#lvb').classList.add('used'); draw.sky(); mark('skyrig'); };
   $('#lv').addEventListener('input', (e) => level(e.target.value));
   $$('#ticks span').forEach((t, i) => t.addEventListener('click', () => level(i + 1)));
   $('#pc').addEventListener('click', () => { S.pc = !S.pc; draw.sky(); mark('skyrig'); });
