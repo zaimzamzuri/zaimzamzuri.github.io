@@ -1,5 +1,5 @@
-// The front page: a visitor names an idea, and it becomes a small site that goes through every tool.
-// Nothing here leaves the page. The figures in the examples are examples, and the page says so.
+// The front page: a visitor names an idea, and it goes through every tool.
+// Nothing here leaves the page. The small demos use examples, and the page says so.
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,48 +9,66 @@
   if (/^#(index|features)$/.test(location.hash)) location.replace('features/');
 
   /* ------------------------------------------------ the visitor's own site */
-  const S = { name: 'My Shop', color: '#c2412d', parts: { store: true }, place: 'cloud', pc: true, ran: false };
+  const S = { name: 'My Shop', color: '#c2412d', kind: 'laravel', ran: false, parts: { plans: true, store: true }, panel: 'none', apps: [], fresh: '', level: 3, pc: true, step: 'page', bump: false };
   const slug = () => S.name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-shop';
   const bar = (addr) => `<div class="w-bar"><i></i><i></i><i></i><span class="w-addr">${addr}</span></div>`;
   const nav = (signIn) => `<div class="w-nav"><span class="w-logo" aria-hidden="true">${esc([...S.name][0].toUpperCase())}</span><span>${esc(S.name)}</span>${signIn ? '<span class="w-in">Sign in</span>' : ''}</div>`;
   const hero = (small) => `<div class="w-hero"><p>Welcome to ${esc(S.name)}</p>${small ? `<small>${small}</small>` : ''}</div>`;
-  const PARTS = {
-    plans: ['Pro plan', '$9 a month'], store: ['Store', '3 new things'],
-    affiliates: ['Share and earn', '20% for you'], push: ['Notifications', 'Allowed on this phone'],
-  };
-  const cards = () => `<div class="w-cards">${Object.keys(PARTS).filter((k) => S.parts[k]).map((k) => `<div class="w-card"><b>${PARTS[k][0]}</b><span>${PARTS[k][1]}</span></div>`).join('')}</div>`;
   const win = (el, addr, body) => { el.style.setProperty('--b', S.color); el.innerHTML = bar(addr) + `<div class="w-body">${body}</div>`; };
+  // Every tool that was tried gets a dot in the dock, and the end of the page keeps count.
+  const tried = new Set();
+  const mark = (k) => { if (tried.has(k)) return; tried.add(k); $(`.dock a[href="#${k}"]`).classList.add('done'); $('#score').textContent = tried.size === 9 ? 'You tried all nine. Now pick one, copy the line, paste it.' : `You tried ${tried.size} of 9. Pick one, copy the line, paste it.`; };
+
+  const KINDS = {
+    laravel: ['Laravel', ['It is a Laravel app', 'PHP is ready', 'The database is ready', 'HTTPS is on']], wordpress: ['WordPress', ['It is WordPress', 'PHP is ready', 'The database is ready', 'HTTPS is on']],
+    next: ['Next.js', ['It is a Next.js app', 'Node.js is ready', 'Its packages are installed', 'HTTPS is on']], django: ['Django', ['It is a Django app', 'Python is ready', 'The database is ready', 'HTTPS is on']],
+  };
+  const PARTS = { plans: ['Pro plan', '$9 a month'], store: ['Store', '3 new things'], affiliates: ['Share and earn', '20% for you'], push: ['Notifications', '2 unread'], tickets: ['Support', 'No open tickets'], twostep: ['Two-step sign-in', 'On'] };
+  const APPS = [['Photos', 'Immich', 'photos'], ['Films', 'Jellyfin', 'films'], ['Passwords', 'Vaultwarden', 'vault'], ['Uptime', 'Uptime Kuma', 'status']];
+  const LV = [null,
+    { t: 'A static site', g: 'Easy', a: 'Finished pages: a landing page, a portfolio, or a built React or Vue app.', n: [['Cloudflare', 'Website']], m: 'One account, and no payment method.' },
+    { t: 'An app', g: 'Easy', a: 'A program that answers visitors: Laravel, Next.js, Django, Rails and more.', n: [['Google Cloud Run', 'App']], m: 'Google wants a billing account, even for its free amount.' },
+    { t: 'An app with a database', g: 'Medium', a: 'Shops, SaaS and everything that remembers its users.', n: [['Google Cloud Run', 'App'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files']], m: 'The database stops at its free limit and needs no card. Google and the place for files want a payment method.' },
+    { t: 'With offsite backup', g: 'Advanced', a: 'For data that must not get lost, whatever happens to one company.', n: [['Google Cloud Run', 'App'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files'], ['Backblaze B2', 'Encrypted copies']], m: 'You keep a recovery key. Without it nobody can open the copies.' },
+    { t: 'A complete system', g: 'Expert', a: 'The app runs twice, in two regions, behind one address.', n: [['Cloudflare', 'Balancer'], ['Google Cloud Run', 'App'], ['Google Cloud Run', 'Second copy'], ['TiDB Cloud', 'Database'], ['Cloudflare R2', 'Files'], ['Backblaze B2', 'Encrypted copies']], m: 'The free balancer passes 100,000 requests a day.' }];
+  let orders = 0, sales = 0; const feed = [];
 
   const draw = {
     hero() { win($('#w0'), 'Not online yet', nav() + hero('Your idea, a minute from now.')); },
     kit() {
-      $('#folder-name').textContent = slug();
-      if (S.ran === true) win($('#w1'), `https://<b>${slug()}</b>.localhost`, nav() + hero('Running on your own PC.'));
+      $('#folder-name').textContent = slug(); $$('#kinds .tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === S.kind)));
+      if (S.ran === true) win($('#w1'), `https://<b>${slug()}</b>.localhost`, nav() + hero(`${KINDS[S.kind][0]}, running on your own PC.`));
       else if (!S.ran) win($('#w1'), 'OWN DevKit', '<div class="drop">Drop the folder here</div>');
-      $('#zone').classList.toggle('empty', !S.ran);
-      $('#folder').classList.toggle('used', S.ran === true);
+      $('#zone').classList.toggle('empty', !S.ran); $('#folder').classList.toggle('used', S.ran === true);
     },
     parts() {
-      win($('#w2'), `https://<b>${slug()}</b>.localhost`, nav(true) + hero() + cards());
+      win($('#w2'), `https://<b>${slug()}</b>.localhost`, nav(true) + hero() + `<div class="w-cards">${Object.keys(PARTS).filter((k) => S.parts[k]).map((k) => `<div class="w-card"><b>${PARTS[k][0]}</b><span>${PARTS[k][1]}</span></div>`).join('')}</div>`);
       $$('#sws .tog').forEach((b) => b.setAttribute('aria-checked', String(!!S.parts[b.dataset.p])));
       const n = Object.values(S.parts).filter(Boolean).length;
-      $('#h2').textContent = n === 4 ? 'All of it, and you wrote no code.' : 'Switch the parts on and off, like in its admin panel.';
+      $('#h2').innerHTML = n === 6 ? '<b>Everything is on. Still no framework, and nothing to install.</b>' : 'Switch on everything. The three numbers stay at zero.';
     },
-    place() {
-      const up = S.place !== 'pc' || S.pc;
-      win($('#w3'), S.place === 'pc' ? `https://<b>${slug()}</b>.localhost` : `https://<b>${slug()}</b>.com`,
-        up ? nav(true) + hero(S.place === 'pc' ? 'Only you can see this.' : 'Open to the whole world.') : '<div class="w-gone"><div><b>This site can\'t be reached</b>It lived on the PC that is off.</div></div>');
-      $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.place)));
-      $('#pc').classList.toggle('off', !S.pc); $('#pc').setAttribute('aria-pressed', String(!S.pc));
-      $('#pc-t').textContent = S.pc ? 'Turn the PC off' : 'Turn it on again';
-      $('#at').innerHTML = { pc: '<span>Your PC <small>nobody else can visit</small></span>',
-        own: '<span>Your server <small>website, database, email and backups</small></span>',
-        cloud: '<span>Google Cloud Run <small>app</small></span><span>TiDB Cloud <small>database</small></span><span>Cloudflare R2 <small>files</small></span>' }[S.place];
-      $('#h3').innerHTML = S.pc ? 'Now turn the PC off, and see what happens.' : up ? '<b>The PC is off. The site is still online.</b>' : 'On your own PC, it sleeps when you do. Pick another home.';
+    own() {
+      const el = $('#srv'), d = slug() + '.com'; if (S.panel === 'busy') return;
+      if (S.panel === 'none') { el.innerHTML = '<div class="term"><code>$ curl -fsSL https://zaimzamzuri.my/project-own/install | sudo bash</code><p>A fresh Debian or Ubuntu server. Nothing is on it yet.</p><button class="do" type="button" id="own-run">Run this line</button></div>'; $('#h3').textContent = 'One line is the whole installation.'; return; }
+      const gone = S.panel === 'gone', rows = [[d, 'Website, with HTTPS', gone ? 'Still online' : 'Online'], ['hello@' + d, 'Email at your own domain', 'Ready'], ['Backups', 'Encrypted, each site with its own key', 'On'], ...S.apps.map((a) => [`${a[2]}.${d}`, `${a[0]}, with ${a[1]}`, 'Running'])];
+      const left = APPS.filter((a) => !S.apps.includes(a));
+      el.innerHTML = `<div class="panel"><div class="p-head${gone ? ' gone' : ''}"><span>Project OWN</span><button class="plain" type="button" id="own-rm">${gone ? 'Put the panel back' : 'Remove the panel'}</button></div><ul class="rows">${rows.map((r) => `<li${r[0].startsWith(S.fresh + '.') ? ' class="new"' : ''}><b>${esc(r[0])}</b><small>${r[1]}</small><em>${r[2]}</em></li>`).join('')}</ul>${gone || !left.length ? '' : `<div class="add"><span>One click:</span>${left.map((a) => `<button class="plain" type="button" data-app="${a[2]}">${a[0]}</button>`).join('')}</div>`}</div>`;
+      S.fresh = ''; $('#h3').innerHTML = gone ? `<b>The panel is gone. ${esc(S.name)} is still online.</b> Underneath is plain Debian or Ubuntu.` : S.apps.length ? 'Each app gets its own address with HTTPS. Now remove the panel.' : 'Add an app with one click. Or remove the panel, and see what happens.';
+    },
+    sky() {
+      const L = LV[S.level]; $('#lv').value = S.level; $$('#ticks span').forEach((t, i) => t.classList.toggle('on', i + 1 === S.level));
+      $('#lv-t').textContent = `${S.level}. ${L.t}`; $('#lv-g').textContent = L.g; $('#lv-a').textContent = L.a; $('#lv-m').textContent = L.m;
+      $('#beam').innerHTML = L.n.map(([a, b]) => `<span>${a}<small>${b}</small></span>`).join(''); $('#load').textContent = slug(); $('#load').style.setProperty('--b', S.color);
+      $('#pc').classList.toggle('off', !S.pc); $('#pc').setAttribute('aria-pressed', String(!S.pc)); $('#pc-t').textContent = S.pc ? 'Turn your PC off' : 'Turn it on again';
+      $('#h4').innerHTML = S.pc ? 'Slide from 1 to 5. Then turn your PC off.' : `<b>Your PC is off. ${esc(S.name)} is still online.</b>`;
     },
     shop() {
-      const w = $('#w4'), on = $('#bump')?.checked;
-      win(w, `https://<b>${slug()}</b>.com/first`, nav() + `<div class="prod"><div class="w-hero"><p>The first thing you sell</p></div><div class="price">$29</div><label class="bump"><input type="checkbox" id="bump"${on ? ' checked' : ''}><span><b>Add gift wrapping for $6</b></span></label><button class="buy" type="button" id="buy">Buy now</button></div>`);
+      $$('#trail li').forEach((li, i) => li.classList.toggle('on', i === ['page', 'offer', 'thanks'].indexOf(S.step)));
+      win($('#w4'), `https://<b>${slug()}</b>.com/${S.step === 'page' ? 'first' : S.step}`, nav() + (S.step === 'page' ? `<div class="prod"><div class="w-hero"><p>The first thing you sell</p></div><div class="price">$29</div><label class="bump"><input type="checkbox" id="bump"${S.bump ? ' checked' : ''}><span><b>Add gift wrapping for $6</b></span></label><button class="buy" type="button" data-do="buy">Buy now</button></div>`
+        : S.step === 'offer' ? '<div class="offer"><p class="soft">Paid. One more thing:</p><h3>A second one, for $15?</h3><p class="soft">One click. With a saved card there is nothing to type again.</p><button class="buy" type="button" data-do="yes">Yes, add it</button><button class="no" type="button" data-do="no">No, thank you</button></div>'
+        : `<div class="offer"><h3>Thank you!</h3><p class="soft">Order ${1000 + orders} is confirmed.</p><button class="buy" type="button" data-do="more">Buy another</button></div>`));
+      $('#n-orders').textContent = orders; $('#n-sales').textContent = '$' + sales.toLocaleString('en');
+      if (feed.length) $('#feed').innerHTML = feed.slice(0, 4).map((f) => `<li>${f}</li>`).join('');
     },
   };
   const all = () => { Object.values(draw).forEach((f) => f()); $$('[data-name]').forEach((e) => { e.textContent = S.name; }); chips(); };
@@ -59,7 +77,7 @@
   $$('.sw input').forEach((r) => r.addEventListener('change', () => { S.color = r.value; all(); }));
   // Until somebody touches it, the title shows by itself what can be done here: a few names, once, and back.
   (async () => {
-    const box = $('#idea'), dots = $$('.sw input'); if (calm.matches || scrollY > 200) return;
+    const box = $('#idea'), dots = $$('.sw input'); if (calm.matches || scrollY > 200 || location.hash) return;
     let own = false, typed = false; ['pointerdown', 'keydown'].forEach((t) => $('#make').addEventListener(t, () => { own = true; }, { once: true })); box.addEventListener('input', () => { typed = true; }, { once: true });
     const over = () => own || typed || document.activeElement === box || scrollY > innerHeight * .5;
     const show = (name, color) => { S.name = name; if (color) { S.color = color; dots.forEach((d) => { d.checked = d.value === color; }); } draw.hero(); };
@@ -74,80 +92,118 @@
   })();
   $('#make').addEventListener('submit', (e) => { e.preventDefault(); $('#own-devkit').scrollIntoView(); });
 
-  /* ------------------------------------------------ 1: drop the folder */
-  const folder = $('#folder'), zone = $('#zone'); let drag = null;
+  /* ------------------------------------------------ OWN DevKit: drop the folder */
+  const folder = $('#folder'), zone = $('#zone'); let drag = null, turn = 0;
   async function run() {
-    if (S.ran) return;
+    if (S.ran) return; const my = ++turn;
     S.ran = 'busy'; zone.classList.remove('empty', 'over'); folder.classList.add('used');
     win($('#w1'), 'OWN DevKit', '<ul class="steps"></ul>');
-    for (const t of ['PHP is ready', 'The database is ready', 'HTTPS is on']) { await wait(420); $('#w1 .steps').insertAdjacentHTML('beforeend', `<li>${t}</li>`); }
-    await wait(650); S.ran = true; draw.kit(); $('#h1').innerHTML = `<b>It runs.</b> Nothing to set up. <button class="link" type="button" id="again">Again</button>`;
+    for (const t of KINDS[S.kind][1]) { await wait(400); if (my !== turn) return; $('#w1 .steps').insertAdjacentHTML('beforeend', `<li>${t}</li>`); }
+    await wait(650); if (my !== turn) return; S.ran = true; draw.kit(); mark('own-devkit'); $('#h1').innerHTML = '<b>It runs.</b> You set up nothing. Try another kind of project.';
   }
-  $('#h1').addEventListener('click', (e) => { if (e.target.id !== 'again') return; S.ran = false; draw.kit(); $('#h1').textContent = 'Drag the folder into the window, or press it.'; folder.focus({ preventScroll: true }); });
+  $$('#kinds .tab').forEach((b) => b.addEventListener('click', () => { turn++; S.kind = b.dataset.k; S.ran = false; draw.kit(); $('#h1').textContent = `A ${KINDS[S.kind][0]} project. Drag the folder into the window, or press it.`; }));
   const inside = (e) => { const r = zone.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; };
   folder.addEventListener('pointerdown', (e) => { if (S.ran || e.button) return; drag = { x: e.clientX, y: e.clientY, far: false }; folder.setPointerCapture(e.pointerId); });
   folder.addEventListener('pointermove', (e) => {
     if (!drag) return; const x = e.clientX - drag.x, y = e.clientY - drag.y; if (Math.hypot(x, y) > 6) drag.far = true;
     folder.style.transform = `translate(${x}px,${y}px)`; zone.classList.toggle('over', inside(e));
   });
-  const let_go = (e) => { if (!drag) return; const far = drag.far, hit = e.type === 'pointerup' && inside(e); drag = null; folder.style.transform = ''; zone.classList.remove('over'); folder.dataset.far = far ? '1' : ''; if (far && hit) run(); };
-  folder.addEventListener('pointerup', let_go); folder.addEventListener('pointercancel', let_go);
+  const letGo = (e) => { if (!drag) return; const far = drag.far, hit = e.type === 'pointerup' && inside(e); drag = null; folder.style.transform = ''; zone.classList.remove('over'); folder.dataset.far = far ? '1' : ''; if (far && hit) run(); };
+  folder.addEventListener('pointerup', letGo); folder.addEventListener('pointercancel', letGo);
   folder.addEventListener('click', () => { if (folder.dataset.far) { folder.dataset.far = ''; return; } run(); });
 
-  /* ------------------------------------------------ 2 and 3 */
-  $$('#sws .tog').forEach((b) => b.addEventListener('click', () => { S.parts[b.dataset.p] = !S.parts[b.dataset.p]; draw.parts(); }));
-  $$('#seg button').forEach((b) => b.addEventListener('click', () => { S.place = b.dataset.v; draw.place(); }));
-  $('#pc').addEventListener('click', () => { S.pc = !S.pc; draw.place(); });
+  /* ------------------------------------------------ LaunchX: every part has a switch, and the zeros stay */
+  $$('#sws .tog').forEach((b) => b.addEventListener('click', () => {
+    S.parts[b.dataset.p] = !S.parts[b.dataset.p]; draw.parts(); mark('launch-x');
+    $$('#zero div').forEach((d) => { d.classList.remove('still'); void d.offsetWidth; d.classList.add('still'); });
+  }));
 
-  /* ------------------------------------------------ 4: a sale */
-  let orders = 0, sales = 0;
-  $('#w4').addEventListener('click', (e) => {
-    if (e.target.id !== 'buy') return;
-    const extra = $('#bump').checked, sum = extra ? 35 : 29; orders++; sales += sum;
-    $('#n-orders').textContent = orders; $('#n-sales').textContent = '$' + sales.toLocaleString('en');
-    $('#feed').innerHTML = `<li><b>New order, $${sum}</b>${extra ? '<br>with gift wrapping' : ''}</li><li>Receipt emailed to the buyer</li><li>Sale sent to Meta and TikTok from your server</li>`;
-    e.target.textContent = 'Sold! Buy another';
+  /* ------------------------------------------------ Project OWN: one line, a panel, and a way out */
+  $('#srv').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'own-run') {
+      S.panel = 'busy'; b.remove(); $('#srv .term p').remove(); $('#srv .term').insertAdjacentHTML('beforeend', '<ul class="steps"></ul>');
+      for (const t of ['The panel is installed', 'It prints a one-time setup link', 'A wizard asks four things']) { await wait(520); $('#srv .steps').insertAdjacentHTML('beforeend', `<li>${t}</li>`); }
+      await wait(800); S.panel = 'on'; mark('project-own');
+    } else if (b.id === 'own-rm') S.panel = S.panel === 'gone' ? 'on' : 'gone';
+    else if (b.dataset.app) { S.apps.push(APPS.find((a) => a[2] === b.dataset.app)); S.fresh = b.dataset.app; }
+    draw.own();
   });
 
-  /* ------------------------------------------------ 5: questions, and a service that is used up */
+  /* ------------------------------------------------ Skyrig: five levels, and a PC that may be off */
+  const level = (n) => { S.level = Math.min(5, Math.max(1, +n)); draw.sky(); mark('skyrig'); };
+  $('#lv').addEventListener('input', (e) => level(e.target.value));
+  $$('#ticks span').forEach((t, i) => t.addEventListener('click', () => level(i + 1)));
+  $('#pc').addEventListener('click', () => { S.pc = !S.pc; draw.sky(); mark('skyrig'); });
+
+  /* ------------------------------------------------ Venturi: a sale in three steps */
+  $('#w4').addEventListener('change', (e) => { if (e.target.id === 'bump') S.bump = e.target.checked; });
+  $('#w4').addEventListener('click', (e) => {
+    const act = e.target.dataset.do; if (!act) return;
+    if (act === 'buy') { const sum = S.bump ? 35 : 29; orders++; sales += sum; feed.unshift(`<b>New order, $${sum}</b>${S.bump ? '<br>with gift wrapping' : ''}`, 'An invoice is made for the buyer', 'The sale goes to Meta and TikTok from your server'); feed.length = 3; S.step = 'offer'; mark('venturi'); }
+    else if (act === 'yes') { sales += 15; feed.unshift('<b>The offer was taken, $15</b>'); S.step = 'thanks'; }
+    else if (act === 'no') S.step = 'thanks';
+    else { S.step = 'page'; S.bump = false; }
+    draw.shop();
+  });
+
+  /* ------------------------------------------------ Savonius: questions, and a service that is used up */
   const WHO = ['Google AI Studio', 'Groq', 'OpenRouter', 'Your own PC']; let at = 0, asked = 0, busy = false;
   const QA = [
     [() => `Write a welcome for ${S.name}`, () => `Welcome to ${S.name}. Small, careful and open today. Come in and have a look around.`],
     [() => 'What should I charge?', () => 'Add up what one piece costs you, your time included. Double it, then ask three buyers whether they would pay that.'],
     [() => 'Answer an angry customer', () => 'Sorry, that is on us. A new one goes out today, and you can keep the first. You will get the tracking number tonight.'],
   ];
-  const lane = () => { $('#lane').innerHTML = WHO.map((w, i) => `<li class="${i === at ? 'on' : i < at ? 'out' : ''}">${w}</li>`).join(''); const b = $('#used'); b.textContent = at < 3 ? `Use up ${WHO[at]}` : 'Start over'; };
+  const lane = () => { $('#lane').innerHTML = WHO.map((w, i) => `<li class="${i === at ? 'on' : i < at ? 'out' : ''}">${w}</li>`).join(''); $('#used').textContent = at < 3 ? `Use up ${WHO[at]}` : 'Start over'; };
   function chips() { $('#chips').innerHTML = QA.map((q, i) => `<button type="button" data-q="${i}">${esc(q[0]())}</button>`).join(''); }
   $('#chips').addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b || busy) return; busy = true; asked++;
     const [q, a] = QA[+b.dataset.q].map((f) => f()), who = WHO[at];
-    $('#talk').innerHTML = `<div class="me">${esc(q)}</div><div class="it"><span></span><small>${who} answered. It cost 0.00.</small></div>`;
+    $('#talk').innerHTML = `<div class="me">${esc(q)}</div><div class="it"><span></span><small>${who} answered. It cost 0.00. <button class="link" type="button" id="why">Why this one?</button></small></div>`;
     const out = $('#talk span'); if (calm.matches) out.textContent = a; else for (const w of a.split(' ')) { out.textContent += w + ' '; await wait(34); }
-    $('#bill').textContent = `${asked} ${asked === 1 ? 'question' : 'questions'}, 0.00 to pay`; busy = false;
+    $('#bill').textContent = `${asked} ${asked === 1 ? 'question' : 'questions'}, 0.00 to pay`; busy = false; mark('savonius');
   });
+  $('#talk').addEventListener('click', (e) => { if (e.target.id === 'why') e.target.outerHTML = at === 3 ? 'Every free service is used up for today, so a model on your own PC answers.' : 'It is free, it has enough left for today, and it is quick enough for this question.'; });
   $('#used').addEventListener('click', () => {
-    if (busy) return; const old = WHO[at]; at = at < 3 ? at + 1 : 0; lane();
+    if (busy) return; const old = WHO[at]; at = at < 3 ? at + 1 : 0; lane(); mark('savonius');
     $('#talk').innerHTML = at ? `<div class="it">${old} is used up for today. <b>${WHO[at]}</b> takes over, and you just keep asking.</div>` : '<div class="it">All services are fresh again. Pick a question.</div>';
   });
 
-  /* ------------------------------------------------ 6: three small tools */
+  /* ------------------------------------------------ three small tools */
   const rift = $('#riftline .play'); let ms = 92, timer;
   $('#relay').addEventListener('click', (e) => {
-    const fast = rift.classList.toggle('fast'); rift.classList.toggle('slow', !fast); e.target.textContent = fast ? 'Back to the detour' : 'Use my relay';
+    const fast = rift.classList.toggle('fast'); rift.classList.toggle('slow', !fast); e.target.textContent = fast ? 'Back to the detour' : 'Use my relay'; mark('riftline');
     clearInterval(timer); const to = fast ? 14 : 92; if (calm.matches) { ms = to; $('#ms').textContent = ms; return; }
     timer = setInterval(() => { ms += Math.sign(to - ms) * Math.min(3, Math.abs(to - ms)); $('#ms').textContent = ms; if (ms === to) clearInterval(timer); }, 22);
   });
-  $$('.desk button').forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); $('#oled-h').textContent = $('.desk [aria-pressed=true]') ? 'Only the ones you picked go dark.' : 'Press a screen to protect it.'; }));
+  $$('.desk button').forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); $('#oled-h').textContent = $('.desk [aria-pressed=true]') ? 'Only the ones you picked go dark.' : 'Press a screen to protect it.'; mark('oled-saver'); }));
   const DNS = [['Control D', 25], ['Cloudflare', 25], ['Quad9', 33], ['Google', 40], ['Your router', 217]];
-  const race = $('#race'); const lay = (done) => { race.innerHTML = DNS.map(([n, v]) => `<li class="${v > 200 ? 'slowest' : ''}" style="--w:${Math.max(5, v / 2.17)}%;--t:${v * 9}ms">${n}<i></i><span>${done ? v + ' ms' : ''}</span></li>`).join(''); };
+  const race = $('#race'), lay = () => { race.innerHTML = DNS.map(([n, v]) => `<li class="${v > 200 ? 'slowest' : ''}" style="--w:${Math.max(5, v / 2.17)}%;--t:${v * 9}ms">${n}<i></i><span></span></li>`).join(''); };
   $('#test').addEventListener('click', async (e) => {
-    e.target.disabled = true; race.classList.remove('go'); lay(false); void race.offsetWidth; race.classList.add('go');
+    e.target.disabled = true; race.classList.remove('go'); lay(); void race.offsetWidth; race.classList.add('go');
     let past = 0; for (const [i, [, v]] of DNS.entries()) { await wait((v - past) * 9); past = v; race.children[i].lastChild.textContent = v + ' ms'; }
-    e.target.disabled = false; e.target.textContent = 'Test again';
+    e.target.disabled = false; e.target.textContent = 'Test again'; mark('dns-picker');
   });
 
+  /* ------------------------------------------------ figures that count up, real pictures, and a bigger look */
+  const count = (el) => {
+    const to = +el.dataset.to, dec = (el.dataset.to.split('.')[1] || '').length, t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = (to * (1 - (1 - k) ** 3)).toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (!calm.matches && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); $$('[data-to]', e.target).forEach(count); } }), { threshold: .5 }); $$('.facts').forEach((f) => io.observe(f)); }
+  const shot = (box, tab) => { $$('.tab', box).forEach((t) => t.setAttribute('aria-pressed', String(t === tab))); const img = $('.frame img', box), src = (root.dataset.theme === 'dark' && tab.dataset.d) || tab.dataset.l; if (img.getAttribute('src') !== src) img.src = src; img.alt = tab.dataset.c; $('.cap', box).textContent = tab.dataset.c; };
+  const zoom = $('#zoom');
+  $$('.shots').forEach((box) => {
+    $$('.tab', box).forEach((t) => t.addEventListener('click', () => shot(box, t)));
+    $('.frame', box).addEventListener('click', () => { const i = $('.frame img', box), z = $('img', zoom); z.src = i.src; z.alt = i.alt; zoom.showModal(); });
+  });
+  zoom.addEventListener('click', () => zoom.close());
+  const themed = () => $$('.shots').forEach((box) => shot(box, $('.tab[aria-pressed=true]', box)));
+  new MutationObserver(themed).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); if (root.dataset.theme === 'dark') themed();
+
   /* ------------------------------------------------ install: one tool at a time, and copy */
-  const tabs = $$('.tab'); const pick = (k) => { tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.k === k))); $$('.set').forEach((s) => { s.hidden = s.dataset.k !== k; }); };
+  const tabs = $$('#start .tab'), pick = (k) => { tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.k === k))); $$('.set').forEach((s) => { s.hidden = s.dataset.k !== k; }); };
   tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.k))); $$('[data-get]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.get)));
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('.copy'); if (!b) return; const code = $('code', b.parentElement).textContent;
@@ -165,5 +221,5 @@
   };
   let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; look(); }); } }, { passive: true }); addEventListener('resize', look);
 
-  all(); lane(); lay(false); pick('devkit'); look();
+  all(); lane(); lay(); pick('devkit'); look();
 })();
