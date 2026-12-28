@@ -670,10 +670,12 @@ mark{background:#ffe08a;color:#16181d;border-radius:3px}
 .u .chips button{font-size:16.5px;padding:8px 15px;min-height:46px}
 .u-mon b,.u-thu b{display:block;margin-bottom:10px;font-size:16.5px;color:var(--soft);font-weight:600}
 .u-mon .chips{min-height:52px}
-.u-notes{position:relative;display:grid;gap:8px;min-height:120px;align-content:center;border-radius:20px;background:#0b3b2e radial-gradient(#1f8a67 2.500px,transparent 3px) 0 0/34px 34px}
-.u .u-notes{padding:14px 16px}
-.u-notes li{padding:9px 15px;border-radius:10px;background:#fff3c4;color:#2a2000;font-weight:600;font-size:17px;animation:into .5s cubic-bezier(.3,1.4,.5,1)}
-.u-notes:empty::before{content:"The Brain";justify-self:center;color:#c4f0dc;font-weight:700;font-size:24px}
+.u-dome{position:relative;height:290px;border-radius:20px;overflow:hidden;background:#06281e}
+.u-dome canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.u-dome>b{position:absolute;left:18px;bottom:12px;color:#a9e6cb;font-size:19px;pointer-events:none}
+.u .u-notes{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;gap:8px;padding:0;margin:0;list-style:none;pointer-events:none}
+.u-notes li{padding:7px 12px;border-radius:10px;background:#fff3c4;color:#2a2000;font-weight:600;font-size:16px;line-height:1.25;animation:into .5s cubic-bezier(.3,1.4,.5,1)}
+.u-notes li.n1{margin-left:auto}
 @keyframes into{from{translate:0 -50px;opacity:0}}
 .u-thu p{margin:0;min-height:3.1em;font-size:18px;line-height:1.55}
 .u-thu mark{padding:1px 5px;border-radius:5px;background:#fff3c4;color:#2a2000}
