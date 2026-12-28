@@ -623,3 +623,70 @@ mark{background:#ffe08a;color:#16181d;border-radius:3px}
 .m .go{gap:12px 16px}.m .go a:first-child{padding:8px 14px}
 .sh>div{align-items:flex-end;height:89px}
 .end .d-go{gap:19px}
+
+/* What makes each one different (readme-art/hub/usps.py) */
+.tile.third{grid-column:span 4}
+.scn{font-family:Figtree,sans-serif}
+.tile>.scn{width:100%;max-width:400px;margin:auto}
+.scn .wb{font-weight:700}.scn .wr{font-weight:500}
+.tile.half figcaption b,.tile.third figcaption b{font-size:clamp(25px,2.2vw,31px);margin-bottom:4px}
+.u{display:flex;flex-direction:column;gap:18px;margin:auto 0;width:100%}
+.u>.do{margin:0 auto 6px;min-width:190px}
+.u ul{list-style:none;margin:0;padding:0}
+.u-pay ul{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.u-pay li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;align-items:center;padding:13px 16px;border-radius:16px;background:var(--field);transition:background .3s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.u-pay li i{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--line);color:transparent;transition:background .3s}
+.u-pay li i svg{width:19px;height:19px}
+.u-pay li b{font-size:18px;line-height:1.25}
+.u-pay li span{color:var(--soft);font-size:16px;visibility:hidden}
+.u-pay li.on{background:color-mix(in srgb,#22a559 16%,var(--card))}
+.u-pay li.on i{background:#1a7f43;color:#fff}
+.u-pay li.on span{visibility:visible;color:var(--ink)}
+.u-pay li.pop{scale:1.05}
+.u-line{display:grid;grid-template-columns:auto minmax(20px,1fr) auto minmax(20px,1fr) auto;align-items:center;min-height:120px}
+.u-line b{padding:16px 18px;border-radius:14px;background:var(--field);font-size:18px}
+.u-line i{height:6px;background:repeating-linear-gradient(90deg,#1a7f43 0 10px,transparent 10px 18px);animation:flow .7s linear infinite}
+@keyframes flow{to{background-position:18px 0}}
+.u-line output{display:grid;place-items:center;width:118px;height:118px;padding:8px;border-radius:50%;background:radial-gradient(closest-side,var(--card) 87%,transparent 88%),conic-gradient(#1a7f43 calc(var(--p,1)*1turn),var(--line) 0);font-weight:700;font-size:16.5px;line-height:1.2;text-align:center}
+.u-lock[data-s=cut] output{--p:var(--q);background:radial-gradient(closest-side,var(--card) 87%,transparent 88%),conic-gradient(#d2382a calc(var(--q)*1turn),var(--line) 0);font-size:32px;font-variant-numeric:tabular-nums}
+.u-lock[data-s=cut] i{background:repeating-linear-gradient(90deg,#d2382a 0 5px,transparent 5px 18px);animation:none;opacity:.55}
+.u-peel{gap:0}
+.u-panel{align-self:center;width:88%;padding:14px;border:3px solid var(--red);border-radius:14px;background:color-mix(in srgb,var(--red) 14%,var(--card));font-weight:700;font-size:18px;text-align:center;transition:translate .6s cubic-bezier(.5,0,.3,1),rotate .6s,opacity .45s}
+.u-peel.off .u-panel{translate:90px -90px;rotate:14deg;opacity:0}
+.u-sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.u-sites p{margin:0;padding:12px 10px;border-radius:14px;background:var(--field);font-weight:600;font-size:17px;text-align:center}
+.u-sites i{display:block;height:26px;margin-bottom:9px;border-radius:7px;background:linear-gradient(90deg,#1a7f43 26px,color-mix(in srgb,#1a7f43 30%,var(--card)) 0)}
+.u-os{padding:12px;border-radius:12px;background:var(--ink);color:var(--card);font-weight:650;text-align:center}
+.u-peel>.do{margin-top:20px}
+.u-bot{display:flex;align-items:flex-start;gap:14px;min-height:116px}
+.bot{flex:none;width:58px;height:58px;color:var(--ink)}
+.u-bot p{margin:0;padding:14px 18px;border-radius:4px 18px 18px;background:var(--field);font-size:18.5px;line-height:1.45}
+.u-bot p em{display:block;margin-top:6px;font-style:normal;color:var(--soft);font-size:16.5px}
+.u-yn{display:flex;gap:14px;padding-left:72px}
+.u-yn>*{min-width:104px;text-align:center}
+.u-log{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:176px}
+.u-log p{margin:0;max-width:92%;padding:10px 15px;border-radius:17px;background:var(--field);font-size:17px;line-height:1.4}
+.u-log .q{align-self:flex-end;background:#1f5fd0;color:#fff}
+.u .chips button{font-size:16.5px;padding:8px 15px;min-height:46px}
+.u-mon b,.u-thu b{display:block;margin-bottom:10px;font-size:16.5px;color:var(--soft);font-weight:600}
+.u-mon .chips{min-height:52px}
+.u-notes{position:relative;display:grid;gap:8px;min-height:120px;align-content:center;border-radius:20px;background:#0b3b2e radial-gradient(#1f8a67 2.500px,transparent 3px) 0 0/34px 34px}
+.u .u-notes{padding:14px 16px}
+.u-notes li{padding:9px 15px;border-radius:10px;background:#fff3c4;color:#2a2000;font-weight:600;font-size:17px;animation:into .5s cubic-bezier(.3,1.4,.5,1)}
+.u-notes:empty::before{content:"The Brain";justify-self:center;color:#c4f0dc;font-weight:700;font-size:24px}
+@keyframes into{from{translate:0 -50px;opacity:0}}
+.u-thu p{margin:0;min-height:3.1em;font-size:18px;line-height:1.55}
+.u-thu mark{padding:1px 5px;border-radius:5px;background:#fff3c4;color:#2a2000}
+.u .tabs{margin:0;gap:13px 10px}
+.u .tab{padding:6px 14px;font-size:16px}
+.u-two{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);align-items:stretch}
+.u-w{display:flex;flex-direction:column;min-height:206px;border-radius:16px;background:var(--field);overflow:hidden}
+.u-w>b{padding:10px 14px;border-bottom:2px solid var(--line);font-size:16.5px}
+.u-in{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;flex:1;padding:12px 14px;font-size:16.5px;line-height:1.35}
+.u-in p{margin:0}.u-in .q{align-self:flex-end;padding:7px 12px;border-radius:13px;background:var(--card)}
+.u-in small{display:block;color:var(--soft);font-size:15px}
+.u-slip{align-self:center;justify-self:center;width:34px;height:42px;border-radius:5px;background:repeating-linear-gradient(#0000 0 6px,#5b3c00 6px 8px) 50% 7px/20px 25px no-repeat,#f2c14a;box-shadow:0 3px 0 #a87708;translate:-20px;transition:translate .7s cubic-bezier(.5,0,.2,1)}
+.u-carry[data-s="1"] .u-slip{translate:20px}
+@media (max-width:1080px){.tile.third,.tile.half{grid-column:1/-1}}
+@media (max-width:760px){.u-pay ul{grid-template-columns:1fr 1fr;gap:9px}.u-pay li{padding:11px 10px;grid-template-columns:26px minmax(0,1fr);gap:0 9px}.u-pay li i{width:26px;height:26px}.u-pay li b{font-size:16.5px}.u-line b{padding:12px 10px;font-size:16px}.u-line output{width:104px;height:104px;font-size:15.5px}.u-yn{padding-left:0}.bot{width:44px;height:44px}.u-two{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}.u-in{padding:10px;font-size:16px}.u-in .q{padding:7px 9px}.u-slip{width:22px;height:30px;translate:-10px;z-index:1;background:repeating-linear-gradient(#0000 0 5px,#5b3c00 5px 7px) 50% 5px/12px 19px no-repeat,#f2c14a}.u-carry[data-s="1"] .u-slip{translate:10px}.u-sites p{font-size:16px;padding:10px 4px}}
+@media (prefers-reduced-motion:reduce){.u *,.u-notes li{animation:none!important;transition:none!important}}
