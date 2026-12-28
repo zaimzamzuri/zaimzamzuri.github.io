@@ -234,6 +234,9 @@
   const cvs = $$('canvas.dots'), full = new Set(), run1 = (cv) => { if (calm.matches) { full.add(cv); paint(cv, 1); return; } const t0 = performance.now(), go = (t) => { const k = Math.min(1, (t - t0) / 1700); paint(cv, k); if (k < 1) requestAnimationFrame(go); else full.add(cv); }; requestAnimationFrame(go); };
   const again = () => cvs.forEach((cv) => paint(cv, full.has(cv) ? 1 : 0));
   document.fonts.ready.then(() => { again(); if ('IntersectionObserver' in window && !calm.matches) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { o.unobserve(e.target); run1(e.target); } }), { threshold: .4 }); cvs.forEach((c) => o.observe(c)); } else cvs.forEach(run1); }); addEventListener('resize', again);
+  { const box = $('#chipset'), CHIP = { intel: ['Intel', 'OpenVINO', "Intel's own", '#2563c9'], apple: ['Apple', 'MLX', "Apple's own", '#7a4fb0'], any: ['Yours', '', '', ''] }; let turn;
+    $$('button', box).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.c, [chip, two, own, colour] = CHIP[k]; $$('button', box).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); box.classList.add('swap'); clearTimeout(turn);
+      turn = setTimeout(() => { $('.cpu .c').textContent = chip; if (two) { $('.e2 .n').textContent = two; $('.e2 .o').textContent = own; $('.e2').style.setProperty('--e', colour); } box.dataset.c = k; box.classList.remove('swap'); }, 190); })); }
   $$('#keys button').forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); if (on) off.delete(b.dataset.n); else off.add(b.dataset.n); const left = FUEL.reduce((n, [k, c]) => n + (off.has(k) ? 0 : c), 0); $('#fuel-n').textContent = left.toLocaleString('en'); paint($('[data-dots=fuel]'), 1); }));
 
   /* ------------------------------------------------ more to press */
