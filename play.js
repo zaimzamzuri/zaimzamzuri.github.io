@@ -17,7 +17,7 @@
   const win = (el, addr, body) => { el.style.setProperty('--b', S.color); el.innerHTML = bar(addr) + `<div class="w-body">${body}</div>`; };
   // Every tool that was tried gets a dot in the dock, and the end of the page keeps count.
   const tried = new Set();
-  const mark = (k) => { if (tried.has(k)) return; tried.add(k); $(`.dock a[href="#${k}"]`).classList.add('done'); $('#score').textContent = tried.size === 9 ? 'You tried all nine. Now pick one, copy the line, paste it.' : `You tried ${tried.size} of 9. Pick one, copy the line, paste it.`; };
+  const mark = (k) => { if (tried.has(k)) return; tried.add(k); $(`.dock a[href="#${k}"]`).classList.add('done'); $('#score').textContent = tried.size === 10 ? 'You tried all ten. Now pick one, copy the line, paste it.' : `You tried ${tried.size} of 10. Pick one, copy the line, paste it.`; };
 
   const KINDS = {
     launchx: ['LaunchX', ['It is a PHP app', 'PHP is ready', 'HTTPS is on']],
@@ -227,6 +227,7 @@
     const k = cv.dataset.dots;
     if (k === 'tests') grid(959, 0, 0, w, h, (i) => (i / 959 < t ? '#22a559' : dim));
     if (k === 'mem') grid(819, 0, 0, w, h, (i) => (i === 400 && t > .5 ? '#e0452f' : dim), false);
+    if (k === 'piece') grid(961, 0, 0, w, h, (i) => (i === 512 && t > .5 ? '#2aa950' : dim), false);
     if (k === 'apps') grid(140, 0, 0, w, h, (i) => (i / 140 < t ? (i < 14 ? '#e0452f' : '#3b82f6') : dim), false);
     if (k === 'backups') { const q = Math.min((w - 34) / 25, (h - 30) / 6), H = h - 30, put = (n, x, c, col, a) => { for (let i = 0; i < n; i++) { g.fillStyle = i / n < t ? col : dim; g.beginPath(); g.roundRect(x + (i % c) * q + q * .08, H - (Math.floor(i / c) + 1) * q + q * .08, q * .84, q * .84, q * .2); g.fill(); } g.fillStyle = ink; g.font = '600 16px Figtree'; g.fillText(a, x, h - 6); }; put(18, 0, 6, '#22a559', 'OWN DevKit'); put(114, 6 * q + 34, 19, root.dataset.theme === 'dark' ? '#8a94a3' : '#8d96a3', 'Full copies'); }
     if (k === 'fuel') { const own = FUEL.flatMap(([n, c, f]) => Array(c).fill(off.has(n) ? dim : f)); grid(1490, 0, 0, w, h, (i) => (i / 1490 < t ? own[i] : dim)); }
@@ -279,6 +280,30 @@
       near.innerHTML = `${last}<p class="q">${q}</p>`; $('b', far).textContent = n; $('.u-in', far).innerHTML = on ? `<p class="q">${q}</p><p>${a}</p>` : '<p><small>Waiting for you</small></p>'; b.textContent = on ? 'Bring the answer back' : `Carry it to ${n}`; };
     tabs5.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; site = +t.dataset.i; show(); $(`[data-i="${site}"]`, tabs5).focus({ preventScroll: true }); });
     b.addEventListener('click', () => { used(b); if (box.dataset.s === '1') { last = `<p>${TALK[turn % 3][1]}<small>${SITE[site]}, by hand. 0.00</small></p>`; turn++; box.dataset.s = '0'; site = (site + 3) % 5; } else box.dataset.s = '1'; show(); mark('savonius'); }); show(); }
+
+  /* ------------------------------------------------ Kaeru: the plug is pulled in the middle of the way, and only one of the two goes on */
+  { const pond = $('#pond-k'), frog = $('#k-frog'), box = $('#k-box'), b = $('#plug'), rows = $$('#duel p'), say = $('#h6'), at = (e) => [e.dataset.a, e.dataset.b].map((t) => t.split(',').map(Number)), F = at(frog), B = at(box), N = 6, LONG = 11;
+    let k = 0, o = 0, on = true, pulled = false, seen = false, last = 0, told = '';
+    const put = (e, P, t, hop) => { const s = Math.min(t * N, N), i = Math.min(Math.floor(s), N - 1), f = Math.max(0, Math.min(1, (s - i - .28) / .72)), q = (i + (hop ? f : s - i)) / N; e.setAttribute('transform', `translate(${(P[0][0] + (P[1][0] - P[0][0]) * q).toFixed(1)} ${(P[0][1] + (P[1][1] - P[0][1]) * q).toFixed(1)})`); if (hop) $('.bd', e).setAttribute('transform', `translate(0 ${(-Math.sin(f * Math.PI) * 34).toFixed(1)})`); };
+    const tell = () => { const s = !on ? 'off' : k >= 1 ? 'done' : pulled && o < k ? 'back' : 'on'; if (pond.dataset.s !== s) pond.dataset.s = s;
+      const t = { on: `<b>${slug()}</b> is on its way to the drive.`, off: '<b>The drive is out.</b> Kaeru waits. The other one has to begin again.', back: '<b>It goes on where it was.</b>', done: pulled ? `<b>${slug()} is safe.</b> Nothing was copied twice.` : `<b>${slug()} is safe.</b> Now pull the plug in the middle.` }[s]; if (t !== told) { told = t; say.innerHTML = t; b.textContent = { on: 'Pull the plug', back: 'Pull the plug', off: 'Plug it back in', done: 'Copy it again' }[s]; } };
+    const show = () => { put(frog, F, k, true); put(box, B, o, false); [k, o].forEach((v, i) => { rows[i].style.setProperty('--p', v); $('output', rows[i]).textContent = Math.floor(v * 100) + ' %'; }); $$('.lamps', pond).forEach((g, n) => [...g.children].forEach((l, i) => l.classList.toggle('lit4', (n ? o : k) * 4 > i + .5))); tell(); };
+    draw.pond = () => { pond.style.setProperty('--b', S.color); show(); };
+    const go = (t) => { const d = Math.min(.05, (t - last) / 1000); last = t; if (on) { k = Math.min(1, k + d / LONG); o = Math.min(1, o + d / LONG); } else o = Math.max(0, o - d * 1.6); show(); if (seen && !(on ? k >= 1 && o >= 1 : o <= 0)) requestAnimationFrame(go); else last = 0; };
+    const run2 = () => { if (!last && seen) { last = performance.now(); requestAnimationFrame(go); } };
+    b.addEventListener('click', () => { used(b); mark('kaeru'); if (!on) { on = true; if (calm.matches) { o = .35; k = 1; } } else if (k >= 1) { k = o = 0; pulled = false; if (calm.matches) k = o = .5; } else { on = false; pulled = true; if (calm.matches) o = 0; } show(); if (!calm.matches) run2(); });
+    if (calm.matches) k = o = .5; else new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) run2(); }, { threshold: .25 }).observe(pond); }
+  { const box = $('#u-days'), pads = $$('.u-cal i', box), pick = { gb: 500, line: 10 }, out = $('#days-n');
+    const words = (h) => { if (h < 1) return `${Math.max(1, Math.round(h * 60))} minutes`; if (h < 24) { const a = Math.floor(h), m = Math.floor((h - a) * 60); return `${a} ${a === 1 ? 'hour' : 'hours'}${m ? ` ${m} minutes` : ''}`; } const d = Math.floor(h / 24), r = Math.floor(h % 24); return `${d} ${d === 1 ? 'day' : 'days'}${r ? ` ${r} ${r === 1 ? 'hour' : 'hours'}` : ''}`; };
+    const show = () => { const h = pick.gb * 8000 / pick.line / 3600, d = h / 24; out.textContent = words(h); pads.forEach((p, i) => { p.style.setProperty('--f', Math.max(0, Math.min(1, d - i))); p.classList.toggle('at', i === Math.min(20, Math.ceil(d) - 1)); }); $$('.tab', box).forEach((t) => t.setAttribute('aria-pressed', String(+(t.dataset.gb ?? t.dataset.line) === pick[t.dataset.gb ? 'gb' : 'line']))); };
+    box.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t) return; if (t.dataset.gb) pick.gb = +t.dataset.gb; else pick.line = +t.dataset.line; mark('kaeru'); show(); }); show(); }
+  { const box = $('#u-dates'), tabs4 = $('.tabs', box), list = $('ul', box), DAY = ['Monday', 'Tuesday', 'Today']; let day = 2, back = false;
+    const show = () => { tabs4.innerHTML = DAY.map((d, i) => `<button type="button" class="tab" data-i="${i}" aria-pressed="${i === day}">${d}</button>`).join('');
+      const F = [['logo.png'], ['plan.txt', day === 2 && !back ? 'gone' : day === 2 ? 'back' : 'there'], ...(day ? [['prices.txt']] : [])]; list.innerHTML = F.map(([n, s]) => `<li class="${s ?? ''}"><i aria-hidden="true"></i><span>${n}</span>${s === 'gone' ? '<small>gone</small>' : s === 'back' ? '<small>back again</small>' : s === 'there' && !back ? '<button class="do" type="button">Take it back</button>' : ''}</li>`).join(''); };
+    box.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; mark('kaeru'); if (t.classList.contains('do')) { back = true; day = 2; } else { day = +t.dataset.i; if (day < 2 && back) back = false; } show(); $(`[data-i="${day}"]`, tabs4).focus({ preventScroll: true }); }); show(); }
+  { const box = $('#u-vault'), b = $('.do', box), [near, far] = $$('.u-in', box), SEE = ['Passport.jpg', 'Tax 2026.pdf', 'Diary.txt'], LIE = ['b7QxVd0fZk2n.c9r', 'Rm5-uYt91LsA.c9r', 'x0JwHq_e8PbC.c9r']; far.innerHTML = LIE.map((n) => `<p>${n}</p>`).join('');
+    const show = () => { const s = box.dataset.s === '1'; near.innerHTML = s ? '<p><b>Locked</b><small>Not even you see a name now.</small></p>' : SEE.map((n) => `<p>${n}</p>`).join(''); b.textContent = s ? 'Open it again' : 'Lock it'; };
+    b.addEventListener('click', () => { used(b); mark('kaeru'); box.dataset.s = box.dataset.s === '1' ? '0' : '1'; show(); }); show(); }
 
   /* ------------------------------------------------ real pictures, and a bigger look */
   const shot = (box, tab) => { $$('.tab', box).forEach((t) => t.setAttribute('aria-pressed', String(t === tab))); const img = $('.frame img', box), src = (root.dataset.theme === 'dark' && tab.dataset.d) || tab.dataset.l; if (img.getAttribute('src') !== src) img.src = src; img.alt = tab.dataset.c; $('.cap', box).textContent = tab.dataset.c; };

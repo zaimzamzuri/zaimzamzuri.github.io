@@ -1,9 +1,9 @@
 /* zaimzamzuri.my: one font, plenty of room, and every tool in its own colour. */
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light;--bg:#f7f7f9;--card:#fff;--ink:#16181d;--soft:#4b525d;--line:#dfe3e8;--field:#f0f2f5;--red:#c93424;--on:#fff}
-[data-scene=own-devkit]{--bg:#e9f1d3}[data-scene=launch-x]{--bg:#ffe8d8}[data-scene=project-own]{--bg:#f4e9d3}[data-scene=skyrig]{--bg:#d9e9ef}[data-scene=venturi]{--bg:#ffe2dc}[data-scene=savonius]{--bg:#d5efe1}[data-scene=windows]{--bg:#e2e4f6}
+[data-scene=own-devkit]{--bg:#e9f1d3}[data-scene=launch-x]{--bg:#ffe8d8}[data-scene=project-own]{--bg:#f4e9d3}[data-scene=skyrig]{--bg:#d9e9ef}[data-scene=venturi]{--bg:#ffe2dc}[data-scene=savonius]{--bg:#d5efe1}[data-scene=kaeru]{--bg:#dee5dd}[data-scene=windows]{--bg:#e2e4f6}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121417;--card:#1d2126;--ink:#eceef1;--soft:#b4bbc6;--line:#343a42;--field:#292e35;--red:#ff7a68;--on:#16181d}
-[data-theme=dark][data-scene=own-devkit]{--bg:#1a2012}[data-theme=dark][data-scene=launch-x]{--bg:#271b13}[data-theme=dark][data-scene=project-own]{--bg:#241d12}[data-theme=dark][data-scene=skyrig]{--bg:#121e24}[data-theme=dark][data-scene=venturi]{--bg:#281816}[data-theme=dark][data-scene=savonius]{--bg:#0f221a}[data-theme=dark][data-scene=windows]{--bg:#171929}
+[data-theme=dark][data-scene=own-devkit]{--bg:#1a2012}[data-theme=dark][data-scene=launch-x]{--bg:#271b13}[data-theme=dark][data-scene=project-own]{--bg:#241d12}[data-theme=dark][data-scene=skyrig]{--bg:#121e24}[data-theme=dark][data-scene=venturi]{--bg:#281816}[data-theme=dark][data-scene=savonius]{--bg:#0f221a}[data-theme=dark][data-scene=kaeru]{--bg:#161b17}[data-theme=dark][data-scene=windows]{--bg:#171929}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;padding-bottom:70px;background:var(--bg);transition:background-color .7s;color:var(--ink);font:400 18px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -692,3 +692,54 @@ mark{background:#ffe08a;color:#16181d;border-radius:3px}
 @media (max-width:1080px){.tile.third,.tile.half{grid-column:1/-1}}
 @media (max-width:760px){.u-pay ul{grid-template-columns:1fr 1fr;gap:9px}.u-pay li{padding:11px 10px;grid-template-columns:26px minmax(0,1fr);gap:0 9px}.u-pay li i{width:26px;height:26px}.u-pay li b{font-size:16.5px}.u-line b{padding:12px 10px;font-size:16px}.u-line output{width:104px;height:104px;font-size:15.5px}.u-yn{padding-left:0}.bot{width:44px;height:44px}.u-two{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}.u-in{padding:10px;font-size:16px}.u-in .q{padding:7px 9px}.u-slip{width:22px;height:30px;translate:-10px;z-index:1;background:repeating-linear-gradient(#0000 0 5px,#5b3c00 5px 7px) 50% 5px/12px 19px no-repeat,#f2c14a}.u-carry[data-s="1"] .u-slip{translate:10px}.u-sites p{font-size:16px;padding:10px 4px}}
 @media (prefers-reduced-motion:reduce){.u *,.u-notes li{animation:none!important;transition:none!important}}
+
+/* Kaeru: a frog, a pond and a plug */
+.pondbox{padding:14px 22px 24px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px rgb(0 0 0/.05),0 24px 60px rgb(20 24 30/.1)}
+.pond{display:block;width:100%;--fa:#3ccb66;--fb:#2aa950;--grass:#bfe0a8}
+[data-theme=dark] .pond{--grass:#4d6b45}
+.pond[data-s=off]{--fa:#8d958f;--fb:#747c76}
+.pond .open~path{fill:none;stroke:#101311;stroke-width:3.3;stroke-linecap:round;opacity:0}
+.pond .smile{opacity:1!important}
+.pond[data-s=off] :is(.open,.smile),.pond[data-s=done] .open{opacity:0!important}
+.pond[data-s=off] :is(.shut,.calm),.pond[data-s=done] .glad{opacity:1!important}
+.drv{transition:translate .5s cubic-bezier(.4,1.5,.5,1),opacity .3s}
+.pond[data-s=off] .drv{translate:26px 13px;opacity:.42}
+.lamps path{opacity:.16;transition:opacity .2s}.lamps path.lit4{opacity:1}
+.duel{display:grid;gap:9px}
+.duel p{display:grid;grid-template-columns:108px minmax(0,1fr) 62px;gap:12px;align-items:center;margin:0;font-size:17px}
+.duel b{font-weight:650}
+.duel i{height:15px;border-radius:8px;background:linear-gradient(90deg,#7d8794 calc(var(--p,0)*100%),var(--field) 0)}
+.duel .k i{background:linear-gradient(90deg,#2aa950 calc(var(--p,0)*100%),var(--field) 0)}
+.duel output{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.duel-b{display:flex;align-items:center;gap:20px;min-height:56px;margin-top:20px}
+.duel-b .do{flex:none;min-width:186px;align-self:flex-start}
+.duel-b .hint{margin:0;min-height:0;overflow-wrap:anywhere}
+.u-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.u-pick>b{flex:0 0 150px;font-size:16.5px;font-weight:600;color:var(--soft)}
+.u-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px 10px;padding:18px 16px 20px;border-radius:20px;background:#171c19}
+.u-cal i{position:relative;display:grid;place-items:center;aspect-ratio:1.9;font-style:normal}
+.u-cal i::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,#1f8a42 calc(var(--f,0)*100%),#3d4841 0);clip-path:polygon(0 0,58% 0,50% 50%,82% 0,100% 0,100% 100%,0 100%)}
+.u-cal span{position:relative;translate:-14px 3px;color:#fff;font-size:15.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.u-cal .at::after{content:"";position:absolute;right:12%;bottom:22%;width:36px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%233ccb66' stroke='%23171c19' stroke-width='3'%3E%3Ccircle cx='17' cy='19' r='13'/%3E%3Ccircle cx='47' cy='19' r='13'/%3E%3Cpath d='M32 16c17 0 29 9 29 23.500C61 52 49 59 32 59S3 52 3 39.500C3 25 15 16 32 16z'/%3E%3C/g%3E%3Cg fill='%23f7faf6'%3E%3Ccircle cx='17' cy='19.500' r='8.200'/%3E%3Ccircle cx='47' cy='19.500' r='8.200'/%3E%3C/g%3E%3Cg fill='%23101311'%3E%3Ccircle cx='18.500' cy='20' r='4.700'/%3E%3Ccircle cx='45.500' cy='20' r='4.700'/%3E%3C/g%3E%3Cpath fill='none' stroke='%23101311' stroke-width='3.400' stroke-linecap='round' d='M15 40.500Q32 50 49 40.500'/%3E%3C/svg%3E") center/contain no-repeat}
+.u-dates{gap:20px}
+.u-dates ul{display:grid;gap:8px;min-height:190px;align-content:start}
+.u-dates li{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px 6px 14px;border-radius:14px;background:var(--field);font-size:17px;font-weight:600}
+.u-dates li>i{flex:none;width:22px;height:27px;border-radius:4px;background:linear-gradient(#fff,#fff) 5px 8px/12px 2px no-repeat,linear-gradient(#fff,#fff) 5px 13px/12px 2px no-repeat,linear-gradient(#fff,#fff) 5px 18px/7px 2px no-repeat,#7d8794}
+.u-dates li span{flex:1}
+.u-dates li small{padding-right:8px;font-size:15.5px;font-weight:600;color:var(--soft)}
+.u-dates .there>i,.u-dates .back>i{background-color:#1f8a42}
+.u-dates .back{background:color-mix(in srgb,#22a559 16%,var(--card))}
+.u-dates .gone span{text-decoration:line-through;color:var(--soft)}
+.u-dates .gone>i{opacity:.35}
+.u-dates .do{min-height:42px;padding:6px 14px;font-size:16px;align-self:center;box-shadow:0 4px 0 var(--play-d)}
+.u-key{align-self:center;justify-self:center;width:36px;color:#1f8a42;transition:color .3s}
+.u-key svg{display:block;width:100%}
+.u-bow{translate:0 -5px;transform:rotate(-24deg);transform-origin:29px 22px;transition:transform .35s,translate .35s}
+.u-vault[data-s="1"] .u-bow{translate:0 0;transform:none}
+.u-vault[data-s="1"] .u-key{color:var(--ink)}
+.u-vault .u-in{justify-content:center;gap:12px}
+.u-vault .u-far .u-in{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;font-size:15px;color:var(--soft)}
+.u-vault .u-far p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-vault .u-in b{font-size:21px}
+@media (max-width:760px){.pondbox{padding:8px 14px 20px}.duel-b{flex-direction:column;align-items:stretch;gap:14px}.duel-b .do{align-self:stretch}.duel-b .hint{align-self:stretch;min-height:3.2em}.duel p{grid-template-columns:104px minmax(0,1fr) 52px;gap:9px}.u-pick>b{flex-basis:100%}.u-cal{gap:7px 6px;padding:14px 10px}.u-cal span{translate:-7px 2px;font-size:14.5px}.u-cal .at::after{width:26px;height:26px;right:4%}.u-days .tab{padding:6px 12px}.u-vault .u-far .u-in{font-size:14.5px;padding-inline:8px}}
+@media (prefers-reduced-motion:reduce){.drv,.lamps path,.u-bow{transition:none}}

@@ -1,4 +1,4 @@
-// Reads each tool's own feature list, live from its page, and searches all nine at once.
+// Reads each tool's own feature list, live from its page, and searches all ten at once.
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -63,6 +63,7 @@
     { k: 'skyrig', name: 'Skyrig', path: '/skyrig/', unit: 'groups', mod: 'details.sk-grp', gsel: '.sk-gt' },
     { k: 'venturi', name: 'Venturi', path: '/venturi/', unit: 'groups', mod: 'details.vx-grp', gsel: '.vx-gt' },
     { k: 'savonius', name: 'Savonius', path: '/savonius/', unit: 'groups', mod: 'details.sv-grp', gsel: '.sv-gt' },
+    { k: 'kaeru', name: 'Kaeru', path: '/kaeru/', unit: 'groups', mod: '.groups details', gsel: '.gt' },
     { k: 'riftline', name: 'Riftline', path: '/riftline/', unit: 'lines', mod: 'details.tl', gsel: '.tl-n > b' },
     { k: 'oled', name: 'OLED Saver', path: '/oled-saver/', unit: 'parts', list: OLED, group: 'What it does' },
     { k: 'dns', name: 'DNS Picker', path: '/dns-picker/', unit: 'parts', list: DNS, group: 'What it does' }
@@ -138,7 +139,7 @@
       });
       out.innerHTML = html;
       $$('.ix-grp', out).forEach(function (d) { d.addEventListener('toggle', function () { fill(d); }); });
-      st.textContent = fmt(total) + ' features from ' + (okN === 9 ? 'all nine tools' : okN === 1 ? (tools.length === 1 ? tools[0].name : 'one tool') : okN + ' tools') + (okN === 1 ? ', read live from its own page.' : ', read live from their own pages.') + ' Search them, or open a part.';
+      st.textContent = fmt(total) + ' features from ' + (okN === 10 ? 'all ten tools' : okN === 1 ? (tools.length === 1 ? tools[0].name : 'one tool') : okN + ' tools') + (okN === 1 ? ', read live from its own page.' : ', read live from their own pages.') + ' Search them, or open a part.';
       return;
     }
     var hits = 0, toolsHit = 0;
